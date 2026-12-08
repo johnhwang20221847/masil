@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마실 MASIL — 서비스 포트폴리오</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#1F3A4D; --blue:#2521D4; --magenta:#FC02C4; --pink:#FD99B4; --teal:#0BA2AA;
+  --blue-t:#B9D0FA; --pink-t:#FCE6EC; --teal-t:#D6F1F2;
+  --text:#0F1114; --grey:#8C8F94; --mute:#5E6369; --line:#E4E5E8;
+  --panel:#F5F5F7; --chip:#F1F1F3; --bg2:#EEEFF4;
+  --wrap:1320px; --pad:clamp(20px,5vw,72px);
+  --f:"Outfit","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f);color:var(--text);background:#fff;-webkit-font-smoothing:antialiased;word-break:keep-all;line-height:1.5}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+section{position:relative}
+.pad{padding:clamp(84px,10vw,160px) 0}
+
+/* shared type — Behance 양식: 작은 회색 알약 라벨, 검정·회색 두 톤 제목 */
+.tag{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:99px;background:var(--chip);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#222}
+.h1{font-size:clamp(40px,5.6vw,84px);line-height:1.08;font-weight:600;letter-spacing:-.035em}
+.h2{font-size:clamp(32px,4vw,60px);line-height:1.12;font-weight:600;letter-spacing:-.03em}
+.h3{font-size:clamp(24px,2.4vw,34px);line-height:1.25;font-weight:600;letter-spacing:-.02em}
+.g{color:var(--grey)}
+.body{font-size:clamp(15px,1.2vw,18px);line-height:1.75;color:var(--mute);font-weight:400}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.ghost{font-weight:700;letter-spacing:-.04em;line-height:.85;user-select:none;pointer-events:none;white-space:nowrap}
+
+/* 01 HERO */
+.hero{background:#F7F6F8;overflow:hidden}
+.hero > img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.hero .bar{position:absolute;inset:0 0 auto;padding:26px var(--pad);display:flex;justify-content:flex-end;gap:28px;font-size:14px;font-weight:500;z-index:2}
+.hero .bar a{color:#3B3F45;text-decoration:none}
+.hero .bar a:hover{color:var(--blue)}
+.hero .meta{position:absolute;right:var(--pad);bottom:clamp(24px,5vw,70px);display:grid;gap:14px;font-size:13px}
+.hero .meta small{display:block;color:var(--grey);font-size:12px}
+.hero .meta b{font-weight:600;font-size:15px}
+.hero .wm{position:absolute;right:var(--pad);top:clamp(64px,6vw,90px);width:clamp(70px,7vw,110px)}
+
+/* phone mockup */
+/* iPhone 15 Pro Max: 화면 1290×2796(430×932pt), 화면 모서리 55pt, 아일랜드 126×37pt(위 11pt), 본체 76.7×159.9mm
+   화면이 비율을 정하고 틀(4%)이 둘레를 감쌈 → 캡처가 잘리지 않음 */
+.phone{position:relative;width:100%;padding:4%;border-radius:15.8%/7.6%;background:#0D0E10;
+  box-shadow:inset 0 0 0 1.5px #6E7076,inset 0 0 0 3.5px #2A2C30,0 0 0 1px #A7AAB0,0 40px 60px -34px rgba(15,17,20,.45)}
+.phone img{display:block;width:100%;height:auto;aspect-ratio:1290/2796;object-fit:cover;border-radius:12.8%/5.9%}
+.phone::after{content:"";position:absolute;top:3.06%;left:50%;transform:translateX(-50%);width:27%;height:3.82%;background:#0D0E10;border-radius:99px}
+.phone::before{content:"";position:absolute;top:0;bottom:0;left:-1%;right:-1%;pointer-events:none;
+  background:linear-gradient(#8E9096,#5E6066) left 0 top 18%/1.4% 3.4% no-repeat,
+             linear-gradient(#8E9096,#5E6066) left 0 top 26.5%/1.4% 6.2% no-repeat,
+             linear-gradient(#8E9096,#5E6066) left 0 top 35%/1.4% 6.2% no-repeat,
+             linear-gradient(#8E9096,#5E6066) right 0 top 30%/1.4% 9.6% no-repeat}
+
+/* 기능 배너 — 사용자가 만든 SVG(서비스 포트폴리오 핵심 기능 1~3) 그대로, 둥근 모서리 없이(사용자 요청). 글 · 도형은 벡터, 사진만 JPEG로 담아 가볍게 */
+.fh{background:#E4E7EE}
+.fh img{width:100%;height:auto}
+
+/* 02 KEY VISUAL — 사진 전체가 한 화면(높이) 안에 잘리지 않고 들어오게. 남는 좌우는 사진 가장자리 색(왼쪽 #F7F7F8 · 오른쪽 #F2F2F4)으로 잇고, 가장자리 1.5%만 살짝 풀어 경계가 안 보이게 */
+.kv{background:linear-gradient(90deg,#F7F7F8 50%,#F2F2F4 50%)}
+.kv img{width:auto;height:auto;max-width:100%;max-height:100vh;max-height:100svh;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 1.5%,#000 98.5%,transparent);mask-image:linear-gradient(90deg,transparent,#000 1.5%,#000 98.5%,transparent)}
+
+
+/* 12 FEATURES */
+.feat{border-top:1px solid var(--line)}
+.feat .num{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.06em}
+.feat .h2{margin-top:16px}
+.feat .tasks{margin-top:26px;display:grid;gap:10px}
+.feat .tasks span{justify-self:start;padding:12px 18px;border-radius:99px;background:#fff;box-shadow:0 8px 22px -12px rgba(15,17,20,.3);font-size:15px;font-weight:500}
+.feat .why{margin-top:34px;padding-top:26px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.feat .why small{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--grey);text-transform:uppercase;margin-bottom:6px}
+.feat .why p{font-size:15px;line-height:1.55;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.6vw,40px);margin-top:clamp(56px,6vw,90px)}
+.card{display:flex;flex-direction:column}
+.card h5{font-size:17px;font-weight:600;padding:0 4px}
+.card p{margin-top:6px;font-size:13.5px;line-height:1.55;color:var(--mute);min-height:42px;padding:0 4px}
+.card .phone{margin-top:auto;width:100%}
+.card p{margin-bottom:22px}
+.feat.alt{background:var(--bg2);border-top:0}
+
+
+/* 기능 쇼케이스 — 휴대폰 1대 + 아래 알약 문구가 차오르면 다음 화면 (pickle.com 방식) */
+.show{margin-top:clamp(56px,6vw,96px);display:flex;flex-direction:column;align-items:center;gap:clamp(32px,3.6vw,52px)}
+.show .stage{position:relative;width:clamp(240px,22vw,310px)}
+.scr{position:relative;aspect-ratio:1290/2796;border-radius:12.8%/5.9%;overflow:hidden;background:#fff}
+/* 실제 앱을 조작한 녹화 영상(750×1626, 화면 비율 그대로) */
+.scr video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;background:#fff;cursor:pointer}
+/* 영상 멈춤 · 재생 — 휴대폰 오른쪽 아래 */
+.pp{position:absolute;right:-60px;bottom:6px;width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:#0F1114;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -10px rgba(15,17,20,.35),0 0 0 1px rgba(15,17,20,.06);opacity:.8;transition:opacity .2s}
+.pp:hover,.pp:focus-visible{opacity:1}
+.pp:focus-visible{outline:2px solid #316FEA;outline-offset:3px}
+.pp svg{width:16px;height:16px}
+.pp .i-pause{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.pp .i-play{fill:currentColor;display:none}
+.pp.paused .i-pause{display:none}
+.pp.paused .i-play{display:block}
+.pv{width:min(100%,860px);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);padding:14px 0 26px}
+.track{display:flex;gap:14px;width:max-content;transition:transform .56s cubic-bezier(.32,.72,0,1)}
+.pill{position:relative;overflow:hidden;flex:none;border:0;border-radius:99px;background:#fff;padding:13px 20px;font:600 clamp(15px,1.25vw,18px)/1.2 inherit;font-family:inherit;color:var(--text);cursor:pointer;box-shadow:0 10px 26px -14px rgba(15,17,20,.28),0 0 0 1px rgba(15,17,20,.05);opacity:.55;transition:opacity .4s}
+.pill.cur{opacity:1}
+.pill .fill{position:absolute;inset:0;background:#ECEEF2;transform:scaleX(0);transform-origin:left}
+.pill .lb{position:relative;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.pill .lb i{width:9px;height:9px;border-radius:50%;flex:none}
+@media (max-width:900px){.show .stage{width:min(66vw,300px)}.pill{padding:11px 16px}.pp{right:-50px;width:36px;height:36px}}
+
+
+/* 서비스 소개 이어 붙이기(#si, 섀도 DOM) — 데스크톱 영상이면 영상 마지막 한 화면과 겹쳐(-100vh) 그 첫 화면(.hero)은 자리만 남김:
+   영상 끝 장면(.fend)이 서비스 소개 첫 화면과 같은 자리에 있으므로, 영상이 풀리면 그대로 서비스 소개가 이어진다. 머리 메뉴는 영상 끝에서 나타남 */
+#si{position:relative;z-index:3}
+.film-on #si{margin-top:-100vh;margin-top:-100svh;--si-hero:hidden;--si-nav:0;--si-navpe:none}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1100px){
+  .cards{grid-template-columns:1fr 1fr}
+  .hero .bar{display:none}
+}
+@media (max-width:640px){
+  .feat .why{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr 1fr}
+  .hero .meta{display:none}
+}
+/* ── 스크롤 영상(데스크톱 · 노트북만, 움직임 줄이기 설정이면 꺼짐) ──
+   피그마 587:845 장면을 한 편의 영상처럼: 남성 어르신이 화면을 누름 → 휴대폰이 떠올라 바닥 문구 위로 →
+   여성 어르신 · 남성 어르신 · 호숫가 두 분의 휴대폰으로 차례로 날아가 겹침. 토스(toss.im) 첫 화면처럼
+   둥근 카드가 화면 가득 펼쳐지고, 흰 바탕에 기울어진 휴대폰 + 왼쪽 큰 제목, 왼쪽 세로 눈금으로 지금 위치 */
+.film{display:none}
+.film-on .film{display:block}
+.film-on .hero,.film-on .kv,.film-on section.feat{display:none}
+.ftrack{position:relative}
+.ftrack .mk{position:absolute;left:0;width:1px;height:1px}
+.fstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#fff;contain:strict}
+.fsc{position:absolute;inset:0;overflow:hidden;opacity:0;will-change:opacity}
+.fsc[data-s=key]{background:linear-gradient(90deg,#F7F7F8 50%,#F2F2F4 50%)}
+.fpl{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.fpl img,.fpl video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill}
+.fsc[data-s=f1] .fpl video,.fsc[data-s=f2] .fpl video,.fsc[data-s=f3] .fpl video{top:4.5214%;bottom:auto;height:84.7865%}   /* 마실 친구 · 시장 조작 · 모임 걷기 영상(16:9) = 장면 판(2047×1358)에서 위 61.4 · 높이 1151.4 띠 */
+.fsc[data-s=key] .fpl img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 1.5%,#000 98.5%,transparent);mask-image:linear-gradient(90deg,transparent,#000 1.5%,#000 98.5%,transparent)}
+.fsc[data-s=hero]{background:#F7F6F8}
+.fsc .hs,.fsc .hn{opacity:0}
+.ftap{position:absolute;left:0;top:0;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:radial-gradient(circle,rgba(37,33,212,.55) 0 26%,rgba(37,33,212,.16) 27% 100%);box-shadow:0 0 0 1.5px rgba(37,33,212,.45);opacity:0;pointer-events:none}
+/* 카드 위 큰 문구(토스식) */
+.fcap{position:absolute;right:calc(4vw + 36px);bottom:calc(4vh + 34px);text-align:right;color:var(--text);pointer-events:none}
+.fcap small{display:block;font-size:14px;font-weight:600;color:var(--mute);letter-spacing:.01em;margin-bottom:14px}
+.fcap strong{display:block;font-size:clamp(40px,4.6vw,72px);line-height:1.14;font-weight:700;letter-spacing:-.035em}
+.fhint{position:absolute;left:50%;bottom:calc(4vh + 18px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12px;font-weight:600;color:#3B3F45;pointer-events:none}
+.fhint svg{width:12px;height:12px;animation:fhint 1.6s ease-in-out infinite}
+@keyframes fhint{50%{transform:translateY(3px)}}
+/* 날아다니는 휴대폰 */
+.factor{position:absolute;inset:0;pointer-events:none;opacity:0}
+.factor .fbody,.factor .fscr{position:absolute;left:0;top:0;transform-origin:0 0;backface-visibility:hidden}
+.factor .fbody{display:block;max-width:none}
+.factor .fscr{width:750px;height:1624px;border-radius:13%/6%;overflow:hidden;background:#fff;opacity:0}
+.factor .fscr img{position:absolute;inset:0;width:100%;height:100%;opacity:0;max-width:none}
+.factor .fscr .fisl{position:absolute;left:35.33%;top:2.4%;width:29.73%;height:3.94%;border-radius:99px;background:#050505}   /* 다이내믹 아일랜드(휴대폰 그림 · 전환 영상과 같은 자리) */
+/* 기능 장면: 왼쪽 글(피그마 글 층 SVG) · 오른쪽 귀퉁이 로고 · 앱 화면 카드 · 사용법 영상 버튼 */
+.ffg{position:absolute;left:var(--fl,6vw);top:12vh;height:74vh;aspect-ratio:760/1110;pointer-events:none;visibility:hidden}
+.ffg svg{display:block;width:100%;height:100%;overflow:visible}
+.flogo{position:absolute;right:3vw;width:clamp(56px,5.2vw,86px);opacity:0;pointer-events:none}
+.fcard{position:absolute;left:0;top:0;border:solid #0F1114;background:#0F1114;overflow:hidden;opacity:0;pointer-events:none;box-shadow:0 40px 70px -30px rgba(10,14,30,.55),0 0 0 1px rgba(255,255,255,.08)}
+.fcard img{position:absolute;inset:0;width:100%;height:100%;opacity:0;max-width:none;border-radius:inherit}
+.fhow{position:absolute;left:var(--fl,6vw);top:88vh;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px 0 16px;border:0;border-radius:99px;font:600 15px/1 var(--f);cursor:pointer;opacity:0;visibility:hidden;background:#fff;color:#191F28;box-shadow:0 12px 28px -14px rgba(0,0,0,.45);transition:transform .2s}
+.fhow:hover{transform:translateY(-2px)}
+.fhow:focus-visible{outline:2px solid #316FEA;outline-offset:3px}
+.fhow i{width:22px;height:22px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.fhow i svg{width:9px;height:9px;fill:#fff;margin-left:1px}
+.fhow b{font-weight:400;color:#8B95A1;margin-left:2px}
+.fhow.dk{background:#191F28;color:#fff}
+.fhow.dk b{color:#B0B8C1}
+/* 장 사이 흰 바탕 위 큰 제목(토스식) */
+.fchap{position:absolute;left:10vw;top:50%;transform:translateY(-50%);opacity:0;pointer-events:none}
+.fchap small{display:block;font-size:15px;font-weight:700;color:var(--blue);letter-spacing:.04em;margin-bottom:18px}
+.fchap strong{display:block;font-size:clamp(40px,4.4vw,68px);line-height:1.12;font-weight:700;letter-spacing:-.035em;color:#191F28}
+.fchap span{display:block;margin-top:14px;font-size:clamp(20px,1.8vw,28px);font-weight:600;color:#8B95A1;letter-spacing:-.02em}
+/* 머리줄 · 왼쪽 눈금 — 장면 밝기에 따라 글자색(data-tone) */
+.fhd{position:absolute;inset:0 0 auto;height:72px;padding:0 3vw;display:flex;align-items:center;justify-content:space-between;z-index:5;color:#191F28;transition:color .35s}
+.fhd .lg{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;letter-spacing:-.01em;color:inherit;text-decoration:none}
+.fhd .lg img{width:24px;height:auto}
+.fhd nav{display:flex;gap:30px;font-size:14px;font-weight:500}
+.fhd nav a{color:inherit;text-decoration:none;opacity:.78}
+.fhd nav a:hover{opacity:1}
+/* 필름 끝(E): 서비스 소개 페이지(service-intro/index.html) 첫 화면과 같은 모양 — 흰 바탕 · 위쪽 빛 번짐 · 마실 서비스 소개 · Daily Problem
+   크기 · 자리 · 글꼴 · 빛 번짐 값은 서비스 소개의 .hero · .glow · .eyebrow · h1 · .hero-sub와 같게(그쪽이 바뀌면 같이 고침) */
+.fend{position:absolute;inset:0;z-index:4;background:#fff;opacity:0;pointer-events:none;overflow:hidden;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1C1F25;line-height:normal;word-break:keep-all;-webkit-font-smoothing:antialiased}   /* 줄 높이도 서비스 소개 본문(기본값)과 같게 */
+.fend .fglow{position:absolute;left:50%;top:-190px;width:min(1500px,130vw);height:560px;transform:translate(-50%,-42%);transform-origin:0 0;opacity:0;
+  background:radial-gradient(34% 52% at 40% 46%,rgba(185,208,250,.95),rgba(185,208,250,0) 72%),radial-gradient(28% 46% at 62% 40%,rgba(252,221,245,.85),rgba(252,221,245,0) 72%),radial-gradient(24% 42% at 23% 52%,rgba(214,241,242,.9),rgba(214,241,242,0) 72%);filter:blur(26px)}
+.fend .fwrap{position:absolute;left:50%;top:176px;width:min(1224px,calc(100% - 48px));transform:translateX(-50%)}
+.fend .feb{display:inline-flex;align-items:center;gap:8px;margin:0 0 26px;font-size:17px;font-weight:600;color:#4E535C;opacity:0}
+.fend .feb img{width:17px;height:auto}
+.fend .fh1{margin:0;font-size:100px;line-height:1;font-weight:700;letter-spacing:-.03em}
+.fend .fsub{margin:22px 0 0;font-size:40px;line-height:1.4;font-weight:700;letter-spacing:-.02em}
+.fend .w{display:inline-block;opacity:0}
+@media (max-width:1100px){.fend .fh1{font-size:80px}.fend .fsub{font-size:34px}}
+.fstage[data-tone=light] .fhd{color:#fff}
+.fstage[data-tone=light] .fhd{text-shadow:0 1px 10px rgba(0,0,0,.18)}
+/* 사용법 영상 팝업 — 원래 기능 쇼케이스(.show)를 그대로 옮겨 담음 */
+.howto{margin:auto;border:0;padding:0;border-radius:28px;width:min(940px,92vw);max-height:94vh;background:#fff;color:var(--text);box-shadow:0 40px 100px -30px rgba(0,0,0,.45);overflow:auto}
+.howto::backdrop{background:rgba(15,17,20,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.howto[open]{animation:hwin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes hwin{from{opacity:0;transform:translateY(24px) scale(.98)}}
+.howto .hh{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:28px 32px 0;background:#fff}
+.howto .hh small{display:block;font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.04em}
+.howto .hh h3{margin-top:8px;font-size:28px;font-weight:700;letter-spacing:-.03em}
+.howto .hh p{margin-top:6px;font-size:15px;color:var(--mute)}
+.howto .hx{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:#F2F4F6;display:grid;place-items:center;cursor:pointer}
+.howto .hx:hover{background:#E5E8EB}
+.howto .hx svg{width:16px;height:16px;stroke:#333D4B;stroke-width:2.2;stroke-linecap:round}
+.howto .show{margin:18px 0 22px}
+.howto .show .stage{width:min(290px,calc((94vh - 260px) / 2.168))}
+</style>
+</head>
+<body>
+<script>(function(){var d=document.documentElement,m=matchMedia('(min-width:1024px) and (prefers-reduced-motion: no-preference)');d.classList.add('js');function f(){d.classList.toggle('film-on',m.matches)}f();m.addEventListener('change',f)})()</script>
+
+<!-- 00 스크롤 영상 (데스크톱 · 노트북). 휴대폰에서는 아래 01 HERO부터 원래대로 -->
+<section class="film" id="film" aria-label="마실 소개 — 스크롤하면 장면이 이어지는 영상">
+  <div class="vh">
+    <h1>마실 MASIL — 사람을 잇다. 관계를 맺다.</h1>
+    <p>휴대폰을 든 남성 어르신이 화면을 누르면 마실 시작 화면 ‘오늘의 만남이 내일의 외출을 잇다’가 켜지고, 휴대폰이 떠올라 바닥에 적힌 ‘오늘의 외출을 마실과 함께해요’ 위에 놓입니다.</p>
+    <h2>핵심 기능 01 · 마실 친구 AI챗봇 에이전트</h2><p>오늘 갈 곳부터 할 것까지 마실 친구에게 편하게 맡겨 보세요. 찾는 번거로움 없이 마실 친구가 추천해드려요.</p>
+    <h2>핵심 기능 02 · 갈 곳, 할 것 찾기 — 내 주변 장소 발견</h2><p>내 주변 가까운 곳부터 찾아드려요. 오늘 열린 시장, 동네 축제, 주변 식당을 다녀온 사람들의 후기와 함께 보여 드립니다.</p>
+    <h2>핵심 기능 03 · 취미 모임 — 마음 맞는 사람 찾기</h2><p>동네에서 같은 취미를 가진 사람을 만나고, 모임 일정으로 다음 만남을 잡습니다.</p>
+  </div>
+  <div class="ftrack">
+    <i class="mk" id="film-f1"></i><i class="mk" id="film-f2"></i><i class="mk" id="film-f3"></i>
+    <div class="fstage" data-tone="dark">
+      <div class="fsc" data-s="hero" aria-hidden="true">
+        <div class="fpl" data-w="2560" data-h="1440"><picture><source media="(min-width:1024px) and (prefers-reduced-motion: no-preference)" srcset="film/img/hero-home.jpg"><img src="assets/hero.jpg" alt=""></picture><img class="hn" data-src="film/img/hero-notif.jpg" alt="" decoding="async"><img class="hs" data-src="film/img/hero-start.jpg" alt="" decoding="async"></div>
+        <span class="ftap"></span>
+        <div class="fcap"><small>마실 MASIL · Mobile App UX/UI · 2026</small><strong>사람을 잇다.<br>관계를 맺다.</strong></div>
+        <div class="fhint"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>스크롤해 보세요</div>
+      </div>
+      <div class="fsc" data-s="key" aria-hidden="true">
+        <div class="fpl" data-w="2000" data-h="1498"><img class="kn" data-src="film/img/key-plate-ns.jpg" alt="" decoding="async"><img class="ks" data-src="film/img/key-plate.jpg" alt="" decoding="async"></div>
+      </div>
+      <div class="fsc" data-s="f1" aria-hidden="true"><div class="fpl" data-w="2047" data-h="1358"><img data-src="film/layers/feat-friend-bg.jpg" alt="" decoding="async"></div></div>
+      <div class="fsc" data-s="f2" aria-hidden="true"><div class="fpl" data-w="2047" data-h="1358"><img data-src="film/layers/feat-discover-bg.jpg" alt="" decoding="async"></div></div>
+      <div class="fsc" data-s="f3" aria-hidden="true"><div class="fpl" data-w="2047" data-h="1358"><img data-src="film/layers/feat-meetup-bg.jpg" alt="" decoding="async"></div></div>
+      <div class="fsc" data-s="x1" aria-hidden="true"><div class="fpl" data-w="1920" data-h="1080"></div></div>
+      <div class="fsc" data-s="o1" aria-hidden="true"><div class="fpl" data-w="1920" data-h="1080"></div></div>
+      <div class="fsc" data-s="x2" aria-hidden="true"><div class="fpl" data-w="1920" data-h="1080"></div></div>
+      <div class="fsc" data-s="o2" aria-hidden="true"><div class="fpl" data-w="1920" data-h="1080"></div></div>
+      <div class="fsc" data-s="x3" aria-hidden="true"><div class="fpl" data-w="1920" data-h="1080"></div></div>
+
+      <div class="fchap" data-f="1" aria-hidden="true"><small>01</small><strong>마실 친구</strong><span>AI챗봇 에이전트</span></div>
+      <div class="fchap" data-f="2" aria-hidden="true"><small>02</small><strong>갈 곳, 할 것 찾기</strong><span>내 주변 장소 발견</span></div>
+      <div class="fchap" data-f="3" aria-hidden="true"><small>03</small><strong>취미 모임</strong><span>마음 맞는 사람 찾기</span></div>
+
+      <div class="ffg" data-f="1" data-src="film/layers/feat-friend-fg.svg" aria-hidden="true"></div>
+      <div class="ffg" data-f="2" data-src="film/layers/feat-discover-fg.svg" aria-hidden="true"></div>
+      <div class="ffg" data-f="3" data-src="film/layers/feat-meetup-fg.svg" aria-hidden="true"></div>
+      <img class="flogo" data-src="film/layers/logo.png" alt="" aria-hidden="true">
+
+      <div class="factor" aria-hidden="true">
+        <img class="fbody" data-src="film/img/phone.webp" width="943" height="999" alt="">
+        <div class="fscr"><img data-src="assets/screens/friend-intro.jpg" alt=""><img data-src="assets/screens/home.jpg" alt=""><img data-src="assets/screens/meetup-home.jpg" alt=""><i class="fisl"></i></div>
+      </div>
+
+      <!-- 필름 끝: 서비스 소개 페이지 첫 화면과 같은 장면(그 페이지가 이어지는 자리) -->
+      <div class="fend" aria-hidden="true">
+        <div class="fglow"></div>
+        <div class="fwrap">
+          <p class="feb"><img data-src="assets/symbol.svg" alt="" width="17" height="19">마실 서비스 소개</p>
+          <p class="fh1"><span class="w">Daily</span> <span class="w">Problem</span></p>
+          <p class="fsub"><span class="w" data-d=".15">일상</span> <span class="w" data-d=".15">가까이</span> <span class="w" data-d=".15">마주하는</span> <span class="w" data-d=".15">문제</span></p>
+        </div>
+      </div>
+
+      <button class="fhow" type="button" data-f="1" aria-haspopup="dialog"><i><svg viewBox="0 0 10 10"><path d="M1.5 0.8v8.4L9 5z"/></svg></i>사용법 영상 보기 <b>0:24</b></button>
+      <button class="fhow" type="button" data-f="2" aria-haspopup="dialog"><i><svg viewBox="0 0 10 10"><path d="M1.5 0.8v8.4L9 5z"/></svg></i>사용법 영상 보기 <b>0:33</b></button>
+      <button class="fhow dk" type="button" data-f="3" aria-haspopup="dialog"><i><svg viewBox="0 0 10 10"><path d="M1.5 0.8v8.4L9 5z"/></svg></i>사용법 영상 보기 <b>1:08</b></button>
+
+      <header class="fhd"><a class="lg" href="#top"><img data-src="assets/symbol.svg" alt="">마실</a><nav><a href="#film-f1">Features</a></nav></header>
+    </div>
+  </div>
+</section>
+
+<!-- 01 HERO -->
+<section class="hero" id="top">
+  <nav class="bar"><a href="#features">Features</a></nav>
+  <img src="assets/hero.jpg" alt="마실 앱이 켜진 휴대폰을 든 남성 어르신, 뒤로 MASIL 글자">
+  <div class="meta">
+    <div><small>Category</small><b>Mobile App · UX/UI</b></div>
+    <div><small>Year</small><b>2026</b></div>
+  </div>
+</section>
+
+<!-- 02 KEY VISUAL — 예전 About Project 자리. 사용자가 고른 사진(masil-promo-still/floating/떠있는폰_문구.png) -->
+<section class="kv rv"><img src="assets/key-phone.jpg" width="2000" height="1498" alt="바닥에 크게 적힌 ‘오늘의 외출을 마실과 함께해요’ 위로 떠 있는 휴대폰. 화면에는 마실 로고와 ‘오늘의 만남이 내일의 외출을 잇다’가 보입니다."></section>
+
+
+
+<!-- 12 FEATURE 01 — 마실 친구 -->
+<section class="feat pad" id="features">
+  <div class="wrap">
+    <div class="fh rv">
+      <h2 class="vh">핵심 기능 01 · 마실 친구 AI챗봇 에이전트</h2>
+      <img src="assets/feat-friend.svg" width="2047" height="1358" decoding="async" alt="오늘 갈 곳부터 할 것까지 마실 친구에게 편하게 맡겨 보세요. 찾는 번거로움 없이 마실 친구가 추천해드려요. 창가 소파에서 휴대폰을 보는 여성 어르신과 ‘근처에 밥 먹을 곳을 찾아줘요’, ‘네! 가까운 곳부터 찾아볼게요’ 대화.">
+    </div>
+    <div class="show rv" data-dur="24.37">
+      <div class="stage"><div class="phone"><div class="scr"><video src="assets/video/friend.mp4" poster="assets/video/friend.jpg" muted playsinline loop preload="metadata" aria-label="마실 친구에게 오늘 갈 곳을 맡기는 실제 앱 조작 화면"></video></div></div><button class="pp" type="button" aria-label="영상 멈추기"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8.5 6v12M15.5 6v12"/><path class="i-play" d="M8 5.6v12.8L18.6 12z"/></svg></button></div>
+      <div class="pv"><div class="track"><button class="pill" type="button" data-t="0"><span class="fill"></span><span class="lb"><i style="background:#316FEA"></i>가운데 로고를 누르면 마실 친구가 와요</span></button><button class="pill" type="button" data-t="4.01"><span class="fill"></span><span class="lb"><i style="background:#C64BFB"></i>‘오늘 갈 만한 곳 찾기’를 눌러 맡겨요</span></button><button class="pill" type="button" data-t="7.06"><span class="fill"></span><span class="lb"><i style="background:#F673DE"></i>가까운 9곳을 살펴보고 3곳을 골라요</span></button><button class="pill" type="button" data-t="15.25"><span class="fill"></span><span class="lb"><i style="background:#F06E6D"></i>고른 곳의 사진과 걷는 시간을 알려 줘요</span></button><button class="pill" type="button" data-t="21.39"><span class="fill"></span><span class="lb"><i style="background:#F5C90C"></i>‘자세히 보기’를 누르면 지도에서 열려요</span></button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 FEATURE 02 — 발견 -->
+<section class="feat alt pad">
+  <div class="wrap">
+    <div class="fh rv">
+      <h2 class="vh">핵심 기능 02 · 갈 곳, 할 것 찾기 — 내 주변 장소 발견</h2>
+      <img src="assets/feat-discover.svg" width="2047" height="1358" decoding="async" alt="내 주변 가까운 곳부터 찾아드려요. 오늘 열린 시장, 동네 축제, 주변 식당을 다녀온 사람들의 후기와 함께 보여 드립니다. 시장 골목을 걸으며 휴대폰을 든 남성 어르신과 ‘내 주변 갈 곳을 추천해주세요’, ‘내 주변 갈 곳을 정리해드려요’ 대화, ‘오늘 열린 시장이 궁금하다면?’ · ‘앉아서 쉴 곳을 찾는다면?’ · ‘내 주변 저렴한 식당을 찾는다면?’ 카드.">
+    </div>
+    <div class="show rv" data-dur="32.8">
+      <div class="stage"><div class="phone"><div class="scr"><video src="assets/video/discover.mp4" poster="assets/video/discover.jpg" muted playsinline loop preload="metadata" aria-label="발견 탭에서 시장 · 근처 식당 · 우리 동네 축제를 찾는 실제 앱 조작 화면"></video></div></div><button class="pp" type="button" aria-label="영상 멈추기"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8.5 6v12M15.5 6v12"/><path class="i-play" d="M8 5.6v12.8L18.6 12z"/></svg></button></div>
+      <div class="pv"><div class="track"><button class="pill" type="button" data-t="0"><span class="fill"></span><span class="lb"><i style="background:#316FEA"></i>발견 탭에서 오늘 갈 곳을 찾아요</span></button><button class="pill" type="button" data-t="5.67"><span class="fill"></span><span class="lb"><i style="background:#C64BFB"></i>가까운 시장이 오늘 여는지 한눈에 봐요</span></button><button class="pill" type="button" data-t="8.6"><span class="fill"></span><span class="lb"><i style="background:#F673DE"></i>사진 · 주소 · 이웃 후기를 한 화면에</span></button><button class="pill" type="button" data-t="13.09"><span class="fill"></span><span class="lb"><i style="background:#F06E6D"></i>‘주변’에서 시장 근처 식당을 찾아요</span></button><button class="pill" type="button" data-t="21.23"><span class="fill"></span><span class="lb"><i style="background:#F5C90C"></i>무료로 즐기는 우리 동네 축제를 저장해요</span></button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 FEATURE 03 — 커뮤니티 -->
+<section class="feat pad">
+  <div class="wrap">
+    <div class="fh rv">
+      <h2 class="vh">핵심 기능 03 · 취미 모임 — 마음 맞는 사람 찾기</h2>
+      <img src="assets/feat-meetup.svg" width="2047" height="1358" decoding="async" alt="동네에서 같은 취미를 가진 사람을 만나고, 모임 일정으로 다음 만남을 잡습니다. 호숫가 산책길에서 웃으며 이야기하는 어르신 두 사람과 하모니카 모임(서울노인복지센터) · 석촌호수 걷기 모임(석촌호수공원) · 장기·바둑 모임(탑골공원) 목록.">
+    </div>
+    <div class="show rv" data-dur="68.23">
+      <div class="stage"><div class="phone"><div class="scr"><video src="assets/video/meetup.mp4" poster="assets/video/meetup.jpg" muted playsinline loop preload="metadata" aria-label="새 취미 모임을 만들고 첫 일정을 잡는 실제 앱 조작 화면"></video></div></div><button class="pp" type="button" aria-label="영상 멈추기"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8.5 6v12M15.5 6v12"/><path class="i-play" d="M8 5.6v12.8L18.6 12z"/></svg></button></div>
+      <div class="pv"><div class="track"><button class="pill" type="button" data-t="0"><span class="fill"></span><span class="lb"><i style="background:#316FEA"></i>동네 취미 모임을 둘러봐요</span></button><button class="pill" type="button" data-t="5.84"><span class="fill"></span><span class="lb"><i style="background:#C64BFB"></i>모임 이름 · 분류 · 활동 지역을 정해요</span></button><button class="pill" type="button" data-t="19.16"><span class="fill"></span><span class="lb"><i style="background:#F673DE"></i>모임 소개를 쓰고 ‘모임 만들기’를 눌러요</span></button><button class="pill" type="button" data-t="38.07"><span class="fill"></span><span class="lb"><i style="background:#F06E6D"></i>‘일정 만들기’로 첫 일정을 적어요</span></button><button class="pill" type="button" data-t="49.37"><span class="fill"></span><span class="lb"><i style="background:#F5C90C"></i>날짜 · 시간 · 인원 · 장소를 골라요</span></button><button class="pill" type="button" data-t="63.2"><span class="fill"></span><span class="lb"><i style="background:#1F3A4D"></i>모임 게시판에 일정이 올라가요</span></button></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 서비스 소개(service-intro/index.html — 다른 세션이 고치는 그 파일)를 영상 바로 뒤에 이어 붙임. si/ = ../service-intro 링크.
+     아래 스크립트가 불러와 섀도 DOM에 담는다: 문제 → 해결 → Typography & Design(끝 = 배너) → 핵심 기능 → 비전 → MASIL로 끝 -->
+<div id="si" class="si-host" aria-label="마실 서비스 소개"></div>
+
+<!-- 사용법 영상 팝업(데스크톱 · 노트북). 기능 쇼케이스(.show)를 열 때 이 안으로 옮겨 담음 -->
+<dialog class="howto" id="howto-1" aria-labelledby="howto-1-t"><div class="hh"><div><small>핵심 기능 01</small><h3 id="howto-1-t">마실 친구 사용법</h3><p>실제 앱을 조작한 영상이에요. 아래 문구를 누르면 그 장면으로 가요.</p></div><button class="hx" type="button" aria-label="닫기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><div class="hb"></div></dialog>
+<dialog class="howto" id="howto-2" aria-labelledby="howto-2-t"><div class="hh"><div><small>핵심 기능 02</small><h3 id="howto-2-t">갈 곳, 할 것 찾기 사용법</h3><p>실제 앱을 조작한 영상이에요. 아래 문구를 누르면 그 장면으로 가요.</p></div><button class="hx" type="button" aria-label="닫기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><div class="hb"></div></dialog>
+<dialog class="howto" id="howto-3" aria-labelledby="howto-3-t"><div class="hh"><div><small>핵심 기능 03</small><h3 id="howto-3-t">취미 모임 사용법</h3><p>실제 앱을 조작한 영상이에요. 아래 문구를 누르면 그 장면으로 가요.</p></div><button class="hx" type="button" aria-label="닫기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><div class="hb"></div></dialog>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+
+<script>
+</script>
+
+<script>
+/* 기능 쇼케이스: 실제 앱을 조작한 영상 한 편 + 장마다 알약(data-t = 그 장이 시작하는 초).
+   알약은 영상이 그 장을 지나는 만큼 차오르고, 장이 끝나면 다음 알약으로 넘어간다. 알약을 누르면 그 장으로 간다.
+   화면에 보일 때만 재생, 움직임 줄이기 설정이면 멈춘 채로 시작(알약을 누르면 그 장의 가운데 화면) */
+(()=>{
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.show').forEach(sh=>{
+    const v=sh.querySelector('video'),track=sh.querySelector('.track'),pv=sh.querySelector('.pv'),pp=sh.querySelector('.pp');
+    if(!v||!track)return;
+    v.muted=true;
+    const base=[...track.children],n=base.length;
+    const T=base.map((b,i)=>i?+b.dataset.t:0);
+    const len=()=>(isFinite(v.duration)&&v.duration>0)?v.duration:(+sh.dataset.dur||T[n-1]+4);
+    const chapAt=t=>{let i=0;while(i+1<n&&t>=T[i+1])i++;return i};
+    const span=i=>[T[i],i+1<n?T[i+1]:len()];
+    // 끝없이 이어지도록 알약을 앞뒤로 한 벌씩 더 붙임
+    base.forEach(b=>track.append(b.cloneNode(true)));base.slice().reverse().forEach(b=>track.prepend(b.cloneNode(true)));
+    const pills=[...track.children],fills=pills.map(b=>b.querySelector('.fill'));
+    pills.forEach((b,k)=>{b.dataset.k=k;b.setAttribute('aria-pressed','false');if(k<n||k>=2*n){b.setAttribute('tabindex','-1');b.setAttribute('aria-hidden','true')}});
+    let k=n,raf=0,inView=false,held=still;   // held: 사용자가 멈춤
+    const place=(instant)=>{const b=pills[k];if(instant)track.style.transition='none';track.style.transform=`translateX(${pv.clientWidth/2-(b.offsetLeft+b.offsetWidth/2)}px)`;if(instant){track.offsetWidth;track.style.transition=''}};
+    // 지금 알약 바꾸기 (quiet: 같은 알약의 다른 벌로 몰래 옮길 때 — 흐려졌다 밝아지는 움직임 없이)
+    const setCur=(nk,quiet)=>{
+      if(nk>=pills.length)nk-=n;if(nk<0)nk+=n;
+      const a=pills[k],b=pills[nk];if(a===b)return;
+      if(quiet){a.style.transition=b.style.transition='none'}
+      a.classList.remove('cur');a.setAttribute('aria-pressed','false');fills[k].style.transform='scaleX(0)';
+      k=nk;b.classList.add('cur');b.setAttribute('aria-pressed','true');
+      if(quiet){b.offsetWidth;a.style.transition=b.style.transition=''}
+    };
+    const paint=()=>{
+      const t=v.currentTime,i=chapAt(t),cur=((k%n)+n)%n;
+      if(i!==cur){setCur(i===(cur+1)%n?k+1:n+i);place(false)}
+      const [a,b]=span(i);
+      fills[k].style.transform=`scaleX(${b>a?Math.min(1,Math.max(0,(t-a)/(b-a))):0})`;
+    };
+    const loop=()=>{paint();raf=v.paused?0:requestAnimationFrame(loop)};
+    const play=()=>{if(held||!inView)return;const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+    const sync=()=>{if(!pp)return;pp.classList.toggle('paused',held);pp.setAttribute('aria-label',held?'영상 재생':'영상 멈추기')};
+    v.addEventListener('play',()=>{if(!raf)raf=requestAnimationFrame(loop)});
+    v.addEventListener('seeked',()=>{if(v.paused)paint()});
+    // 가운데 벌 밖으로 나가면 같은 알약의 가운데 벌 자리로 몰래 되돌림 (채운 만큼은 그대로)
+    track.addEventListener('transitionend',e=>{if(e.target!==track)return;if(k>=2*n||k<n){const s=fills[k].style.transform;setCur(n+(((k%n)+n)%n),true);fills[k].style.transform=s;place(true)}});
+    track.addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b)return;
+      const nk=+b.dataset.k,i=((nk%n)+n)%n,[a,z]=span(i);
+      setCur(nk);place(false);
+      v.currentTime=held?a+(z-a)*.5:a+.01;   // 멈춰 있으면 그 장의 가운데 화면
+      paint();play()});
+    const toggle=()=>{held=!held;sync();if(held)v.pause();else play()};
+    if(pp)pp.addEventListener('click',toggle);
+    v.addEventListener('click',toggle);
+    new IntersectionObserver(es=>es.forEach(en=>{inView=en.isIntersecting;if(inView)play();else v.pause()}),{threshold:.35}).observe(sh);
+    addEventListener('resize',()=>place(true));
+    document.fonts&&document.fonts.ready.then(()=>place(true));
+    pills[k].classList.add('cur');pills[k].setAttribute('aria-pressed','true');place(true);sync();
+  });
+})();
+</script>
+<script>
+/* 스크롤 영상 — 데스크톱 · 노트북(1024px 이상)에서만. 스크롤 1화면(100vh)을 1로 센 시간표대로 장면을 섞는다.
+   장면 사진마다 휴대폰 화면 네 모서리를 재 두고, 오려 낸 휴대폰(film/img/phone.webp)을 그 네 모서리에 맞춰
+   원근 변환(matrix3d)으로 옮긴다 → 남성 어르신 손 → 떠 있는 자리 → 여성 어르신 손 → … 으로 이어 보임 */
+(()=>{
+  const root=document.documentElement,film=document.getElementById('film');if(!film)return;
+  const stage=film.querySelector('.fstage'),track=film.querySelector('.ftrack');
+  const $=(s,r=stage)=>r.querySelector(s),$$=(s,r=stage)=>[...r.querySelectorAll(s)];
+  // 시간표: 카드 펼침 → 마실 친구 알림 → 알림 누름 → 시작 화면(로딩) → 떠오름(m1) → 떠 있는 장면 → 장 전환 X0~X2 / 기능 장면 F1~F3
+  //  X0은 전환 영상(1.9) — 장 제목 옆에 멈춘 뒤 XV.start부터 영상이 스크롤을 따라 재생됨
+  //  X1은 나가기 영상(o1)을 넣으며 2.1로 늘림(12/08, 그 뒤 +0.8) → 전환 영상 2(x2)를 넣으며 2.75로(그 뒤 +0.65)
+  //  X2도 같은 날 나가기 영상(o2) · 전환 영상 3(x3)을 넣으며 X1과 같은 2.75로(그 뒤 +1.45)
+  //  e = 필름 끝(12/08): 모임 장면 → 끝 영상(하늘 → 흰 바탕 + 빛 번짐, 영상 7) → 서비스 소개 첫 화면(빛 번짐 · 마실 서비스 소개 · Daily Problem) → 고정이 풀림
+  //      끝 영상을 넣으며 e 끝 · end를 .6 늘림(글이 다 뜬 뒤 '문제'가 아래에서 올라오도록 같은 간격 유지)
+  const T={expand:.7,m1:[2.3,3.5],x:[[4.05,5.95],[8.15,10.9],[13.1,15.85]],f:[[5.95,8.15],[10.9,13.1],[15.85,18.05]],e:[18.05,20.45],end:20.8};
+  const XV={start:4.83,touch:5.67};   // 영상 0초 · 손에 다 내려앉은 3.67초(88프레임)가 오는 스크롤 값
+  // 손이 움직이는 영상(스크롤로 재생 위치를 옮김, 모든 프레임 키프레임). 비어 있으면 사진 그대로
+  //  hero = 남성 어르신 영상에 홈(기본 배경화면 · 마실 아이콘) → 마실 친구 알림 → 알림 누름 → 시작 화면 → 마실 친구 첫 화면을 합성(film/make_hero_notif.py)
+  //  x1   = 전환 영상 1: 장 제목 옆 떠 있는 휴대폰 → 여성 어르신 손(film/make_trans1.py로 마실 친구 화면 합성)
+  //  f1   = 마실 친구 장면: 여성 어르신이 손가락으로 조작(film/make_f1_video.py — 어색한 뒤쪽을 잘라 0~85프레임, 장면 사진과 같은 파란 그라디언트)
+  const FILM_VIDEO={hero:'film/video/hero-notif.mp4',x1:'film/video/trans1.mp4',f1:'film/video/f1-friend.mp4',f2:'',f3:''};
+  // 마실 친구 손 영상을 스크롤에 맞추는 꺾은선 [마실 친구 장면 시작(T.f[0][0])에서 스크롤 거리, 프레임] → 글이 어르신 동작에 맞춰 나옴
+  //  43프레임 = 화면 아래를 톡 두드려 보냄 → '근처에 밥 먹을 곳을 찾아줘요'(send)
+  //  49프레임 = 손을 멈추고 미소 → '네! 가까운 곳부터 찾아볼게요'(reply)
+  //  58프레임 = 손가락이 화면 위쪽으로 올라감 → '사용법 영상 보기'(swipe)
+  const FV={keys:[[.03,0],[.75,43],[.95,49],[1.1,58],[1.65,85.4]],send:.75,reply:.95,swipe:1.1};
+  //  o1   = 마실 친구 → '02 갈 곳, 할 것 찾기' 나가기 영상(film/make_out1.py — 화면에 홈 화면 합성 · 앞쪽 파란 그라디언트 · 끝 화면 = holdQ)
+  FILM_VIDEO.o1='film/video/f1-out.mp4';
+  // 나가기 영상을 스크롤에 맞추는 꺾은선 [X1 시작(T.x[1][0])에서 거리, 프레임]
+  //  0~32 손을 거둠(손이 오므라든 채 머무는 12~30은 조금 빨리 지나감) · 32~87 휴대폰이 떠올라 돌고 방이 흰빛으로 바램 · 87~120 흰 바탕에서 holdQ로
+  //  len = 영상이 끝나 날아다니는 휴대폰(홈 화면)으로 바뀌는 때 · title = 장 제목이 나타나기 시작 · tone = 머리줄 글자를 어두운 색으로(방이 밝아짐)
+  const OV={keys:[[0,0],[.2,32],[.75,87],[1.1,120.4]],len:1.1,title:.85,tone:.45};
+  //  x2   = 전환 영상 2: '02 갈 곳, 할 것 찾기' 장 제목 옆 떠 있는 휴대폰 → 시장 거리 남성 어르신 손(film/make_trans2.py — 홈 화면 합성 · 끝에 장면 사진과 같은 왼쪽 어두운 그라디언트)
+  FILM_VIDEO.x2='film/video/trans2.mp4';
+  // 전환 영상 2를 스크롤에 맞추는 꺾은선 [영상 시작(T.x[1][0]+X2V.start)에서 거리, 프레임]
+  //  0~26 흰 바탕에서 떠감 · 26~40 시장이 드러나며 휴대폰이 돎 · 40~62 어르신이 들어와 손으로 받음 · 62~120 카메라가 물러나 장면 사진 띠로
+  //  start = 나가기 영상 뒤 장 제목 옆에 멈춰 있던 휴대폰이 영상으로 바뀌는 때(X1 시작에서) · tone = 머리줄 글자를 흰색으로(시장이 또렷해짐)
+  const X2V={start:1.55,keys:[[0,0],[.28,26],[.48,40],[.78,62],[1.16,120.4]],tone:.78};
+  //  f2   = 시장 장면: 남성 어르신이 휴대폰을 봄(film/make_f2_video.py — 0~120프레임 모두, 장면 사진과 같은 왼쪽 어두운 그라디언트)
+  FILM_VIDEO.f2='film/video/f2-discover.mp4';
+  // 시장 조작 영상을 스크롤에 맞추는 꺾은선 [시장 장면 시작(T.f[1][0])에서 거리, 프레임] → 글이 어르신 동작에 맞춰 나옴
+  //  7~20 고개를 숙여 휴대폰을 봄 · 42프레임 = 휴대폰을 누르는 손짓 → '내 주변 갈 곳을 추천해주세요'(send)
+  //  56프레임 = 화면을 보며 미소 → '내 주변 갈 곳을 정리해드려요'(reply) · 85~100 고개를 들어 가게 쪽을 봄 → 장소 카드 세 장(cards)
+  //  106프레임 = 처음 자세로 돌아옴 → '사용법 영상 보기'(how)
+  const F2V={keys:[[.03,0],[.45,20],[.75,42],[1.0,56],[1.5,92],[1.85,120.4]],send:.75,reply:1.0,cards:1.4,how:1.7};
+  //  o2   = 시장 → '03 취미 모임' 나가기 영상(film/make_out2.py — 화면에 모임 첫 화면 합성 · 앞쪽 왼쪽 어두운 그라디언트 · 끝 화면 = holdQ)
+  FILM_VIDEO.o2='film/video/f2-out.mp4';
+  // 나가기 영상 2를 스크롤에 맞추는 꺾은선 [X2 시작(T.x[2][0])에서 거리, 프레임]
+  //  0~30 손바닥을 펴며 휴대폰을 들어 올림 · 30~96 휴대폰이 떠올라 돌고 시장이 흰빛으로 바램 · 96~120 흰 바탕에서 holdQ로
+  //  len · title · tone은 OV와 같은 뜻(tone = 머리줄 글자를 어두운 색으로, 왼쪽 어두운 그라디언트가 걷힐 때)
+  const O2V={keys:[[0,0],[.25,30],[.8,96],[1.1,120.4]],len:1.1,title:.85,tone:.55};
+  //  x3   = 전환 영상 3: '03 취미 모임' 장 제목 옆 떠 있는 휴대폰 → 호숫가 산책길 두 어르신 손(film/make_trans3.py — 모임 첫 화면 합성 · 끝에 장면 사진과 같은 왼쪽 파란 그라디언트)
+  FILM_VIDEO.x3='film/video/trans3.mp4';
+  // 전환 영상 3을 스크롤에 맞추는 꺾은선 [영상 시작(T.x[2][0]+X3V.start)에서 거리, 프레임]
+  //  0~24 흰 바탕에서 기운 채 떠 있음 · 24~44 휴대폰이 돌고 호숫가가 드러남 · 44~72 여성 어르신 손이 휴대폰을 받음 · 72~120 두 분이 웃으며 장면 사진 띠로
+  const X3V={start:1.55,keys:[[0,0],[.28,24],[.48,44],[.78,72],[1.16,120.4]]};
+  //  f3   = 모임 장면: 두 어르신이 호숫가 산책길을 함께 걸음(film/make_f3_video.py — 영상 6, 0~120프레임 모두, 장면 사진과 같은 왼쪽 파란 그라디언트)
+  FILM_VIDEO.f3='film/video/f3-meetup.mp4';
+  // 모임 걷기 영상을 스크롤에 맞추는 꺾은선 [모임 장면 시작(T.f[2][0])에서 거리, 프레임]
+  //  0~16 웃으며 휴대폰을 내림 · 16~44 허리에 손을 얹고(손에 휴대폰이 보이는 22~40) 정면을 봄 → 조금 빨리 지나감
+  //  44~120 나란히 걸어옴 → 모임 장면 끝(T.f[2][1])에 마지막 프레임 = 끝 영상(영상 7) 첫 프레임
+  const F3V={keys:[[.03,0],[.35,16],[.7,44],[2.17,120.4]]};
+  //  e    = 필름 끝: 걷는 두 분에게서 카메라가 하늘로 기울어 흰 바탕 + 위쪽 옅은 빛(서비스 소개 첫 화면 바탕)이 됨
+  //         (film/make_end_video.py — 영상 7, 0~120프레임 모두, 앞쪽 모임 장면 파란 그라디언트가 걷힘, 끝 프레임 = 전환영상/끝_서비스소개_배경.png)
+  //         모임 장면 판의 같은 띠에 걷는 영상(f3) 위로 겹쳐 재생 — 첫 프레임 = 걷는 영상 마지막 프레임
+  FILM_VIDEO.e='film/video/end-sky.mp4';
+  // 끝 영상을 스크롤에 맞추는 꺾은선 [E 시작(T.e[0])에서 거리, 프레임]
+  //  0~30 두 분이 웃으며 걸음 · 30~96 카메라가 하늘로 기울고 위쪽에 빛이 번짐 · 96~120 흰 바탕에 멈춤
+  //  cut = 끝 장면(.fend: 흰 바탕 · 빛 번짐 · 글)으로 겹쳐 넘기기 시작(영상 110프레임쯤, 바탕 그림과 거의 같음) — 글은 그 뒤 서비스 소개 첫 화면 모션대로
+  //  hd = 영상 머리줄 → 서비스 소개 머리 메뉴로 바뀌는 구간(하늘이 거의 흰 바탕이 된 뒤 — 메뉴 띠(흰색 78%)가 회색 하늘 위에 따로 떠 보이지 않게)
+  const VE={keys:[[0,0],[.3,30],[.85,96],[1.1,120.4]],cut:1.0,hd:[.88,1.08]};
+  // 첫 장면 영상의 프레임별 화면 네 모서리 · 구간(film/img/hero-notif.json) → 떠오르는 휴대폰이 영상 속 휴대폰 자리에서 출발
+  //  hold = 알림이 다 뜬 때 · touch = 엄지가 알림을 누른 때 · splash = 시작 영상 첫 장 · app = 마실 친구 첫 화면(102)으로 바뀌기 시작
+  const HT={fps:24,hold:20/24,touch:83/24,splash:96/24,app:178/24,quads:null};
+  // 장면 사진 속 휴대폰 화면 네 모서리(왼위 · 오위 · 오아래 · 왼아래), 확대 중심, 앱 화면 카드(가운데 x · y, 높이 비율)
+  const PH={
+    hero:{q:[[1235.6,355.5],[1479.5,372.6],[1365.9,1023.9],[1123.7,986.1]]},
+    key:{q:[[1073.5,276.2],[1405.2,480.6],[793.5,1271.3],[456.2,1022.9]]},
+    f1:{q:[[624,738],[650,718],[868,1015],[842,1036]],c:[745,878],card:[1880,640,.56]},
+    f2:{q:[[1320,742],[1414,748],[1412,940],[1318,936]],c:[1367,800],card:[930,620,.56]},
+    f3:{q:[[1192,992],[1250,1000],[1330,1072],[1262,1072]],c:[1262,1032],card:[800,640,.5]},
+    // 전환 영상 첫 프레임(1920×1080) 속 화면 = 장 제목 옆에 휴대폰이 멈추는 자리(전환 세 곳 모두)
+    x1:{q:[[1332.6,244.1],[1570.3,390.6],[1132.0,957.1],[890.3,779.1]]}
+  };
+  const BX=467,BY=284,BQ=PH.key.q.map(([x,y])=>[x-BX,y-BY]),SQ=[[0,0],[750,0],[750,1624],[0,1624]];
+  //  장면 자리(t): 장면 글이 다 나온 때 — 시장 장면은 조작 영상 박자(F2V)에 맞춰 1.95. 기능 장면 앵커(#film-f1~f3, 머리줄 Features 링크)가 이 자리로 감
+  //  (12/08 사용자 요청으로 왼쪽 눈금 사이드바(.fprog: 시작 · 마실 · 마실 친구 · 갈 곳, 할 것 찾기 · 취미 모임)는 지움)
+  const TICK=[{s:0,t:0},{s:2.95,t:3.75},{s:4.7,t:7.25},{s:9.1,t:12.85},{s:14.05,t:17.15}];
+
+  const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t;
+  const sm=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+  const io=t=>(t=clamp(t),t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2),eo=t=>1-Math.pow(1-clamp(t),3);
+  const lq=(A,B,t)=>A.map((p,i)=>[lerp(p[0],B[i][0],t),lerp(p[1],B[i][1],t)]);
+  // 네 점 → 네 점 원근 변환
+  function homo(s,d){
+    const A=[];for(let i=0;i<4;i++){const[x,y]=s[i],[u,v]=d[i];A.push([x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v])}
+    for(let c=0;c<8;c++){let m=c;for(let r=c+1;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[m][c]))m=r;[A[c],A[m]]=[A[m],A[c]];
+      for(let r=0;r<8;r++)if(r!==c){const f=A[r][c]/A[c][c];for(let k=c;k<9;k++)A[r][k]-=f*A[c][k]}}
+    const h=A.map((r,i)=>r[8]/r[i]);
+    return `matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,1)`;
+  }
+  // 값이 바뀔 때만 스타일을 씀
+  const put=(el,k,v)=>{if(!el)return;const c='_'+k;if(el[c]!==v){el[c]=v;el.style[k]=v}};
+  const op=(el,v)=>put(el,'opacity',v<.002?'0':v>.998?'1':v.toFixed(3));
+  // 서비스 소개(#si) 머리 메뉴: 영상 끝 장면에서 영상 머리줄과 엇갈려 나타남(#si의 --si-nav)
+  let siH=null;const siNav=v=>{siH=siH||document.getElementById('si');if(!siH)return;const s=v<.002?'0':v>.998?'1':v.toFixed(3);if(siH._nv!==s){siH._nv=s;siH.style.setProperty('--si-nav',s);siH.style.setProperty('--si-navpe',v>.5?'auto':'none')}};
+
+  const SC={};$$('.fsc').forEach(el=>{const pl=$('.fpl',el);SC[el.dataset.s]={el,pl,w:+pl.dataset.w,h:+pl.dataset.h}});
+  const hs=$('.hs'),hn=$('.hn'),ks=$('.ks'),tap=$('.ftap'),cap=$('.fcap'),hint=$('.fhint');
+  const actor=$('.factor'),body=$('.fbody'),scr=$('.fscr'),scrImgs=$$('.fscr img');
+  const fend=$('.fend'),fglow=$('.fglow'),feb=$('.feb'),fws=$$('.fend .w'),fhd=$('.fhd');
+  const chaps=$$('.fchap'),fgs=$$('.ffg'),cards=[1,2,3].map(i=>$(`.fcard[data-f="${i}"]`)),hows=$$('.fhow'),logo=$('.flogo');
+  const marks=['film-f1','film-f2','film-f3'].map(id=>document.getElementById(id));
+  const BEATS=[[],[],[]];
+  let W=0,H=0,top0=0,cardGeo=[],on=false,FGW=1500;
+
+  // 장면 사진을 화면에 맞춤(떠 있는 장면만 다 보이게 contain, 나머지는 가득 cover)
+  function fit(){
+    W=stage.clientWidth;H=stage.clientHeight;
+    for(const k in SC){const S=SC[k],s=k==='key'?Math.min(W/S.w,H/S.h):Math.max(W/S.w,H/S.h);
+      S.s=s;S.ox=(W-S.w*s)/2;S.oy=(H-S.h*s)/2;put(S.pl,'width',S.w+'px');put(S.pl,'height',S.h+'px');
+      if(PH[k]&&PH[k].c)S.A=[S.ox+s*PH[k].c[0],S.oy+s*PH[k].c[1]]}
+    track.style.height=(T.end+1)*H+'px';
+    marks.forEach((m,i)=>m.style.top=TICK[i+2].t*H+'px');
+    stage.style.setProperty('--fl',Math.max(W*.06,84)+'px');
+    cardGeo=[1,2,3].map(i=>{const S=SC['f'+i],[cx,cy,hv]=PH['f'+i].card,h=hv*H,w=h*750/1624;
+      let x=S.ox+S.s*cx,y=H*.56;x=clamp(x,w/2+W*.03,W-w/2-W*.03);y=clamp(y,h/2+H*.1,H-h/2-H*.05);
+      const el=cards[i-1];if(el){el.style.width=w+'px';el.style.height=h+'px';el.style.borderWidth=Math.max(4,w*.028)+'px';el.style.borderRadius=w*.15+'px'}
+      return{x,y,w,h}});
+    top0=track.getBoundingClientRect().top+scrollY;
+    logo.style.top=H*.11+'px';
+    FGW=fglow.offsetWidth||FGW;   // 빛 번짐 너비 = min(1500px, 130vw)
+  }
+  // 사진 좌표 → 화면 좌표(확대 z, 중심 A)
+  const mp=(S,z,A,[x,y])=>{const X=S.ox+S.s*x,Y=S.oy+S.s*y;return A?[A[0]+z*(X-A[0]),A[1]+z*(Y-A[1])]:[X,Y]};
+  // m = [배율, x, y]가 있으면 그 자리 그대로(마실 친구 장면을 영상 마지막 프레임에 겹칠 때)
+  const setScene=(k,o,z=1,m=null)=>{const S=SC[k];op(S.el,o);if(o<=0)return;
+    if(m){put(S.pl,'transform',`matrix(${m[0]},0,0,${m[0]},${m[1]},${m[2]})`);return}
+    const A=S.A||[W/2,H/2],k2=z*S.s;put(S.pl,'transform',`matrix(${k2},0,0,${k2},${A[0]*(1-z)+z*S.ox},${A[1]*(1-z)+z*S.oy})`)};
+  // 장 제목 옆에 휴대폰이 멈추는 자리 = 전환 영상 첫 프레임 속 휴대폰 화면(영상을 화면에 cover로 맞춘 자리)
+  const holdQ=()=>PH.x1.q.map(pt=>mp(SC.x1,1,null,pt));
+  // 마실 친구 장면 판(2047×1358)에서 영상(1920×1080)이 덮는 곳 = 위에서 61.4 내려온 2047×1151.4 → 영상과 같은 자리 · 원래 자리
+  //  세 장면 판 크기가 같아 시장 장면(F2)도 같은 자리(matchF1)에서 전환 영상 2 마지막 프레임과 겹침
+  const matchF1=()=>{const V=SC.x1,k2=V.s*1920/2047;return[k2,V.ox,V.oy-k2*61.4]},normF1=()=>[SC.f1.s,SC.f1.ox,SC.f1.oy],normF=n=>{const S=SC['f'+n];return[S.s,S.ox,S.oy]};
+  // 손 영상이 있으면 마실 친구 장면 판을 영상 자리(matchF1)에 그대로 두고(위아래 정지 사진 띠가 드러나지 않게) 그 자리를 기준으로 확대(중심 = 휴대폰)
+  //  시장 장면(F2)도 조작 영상이 있으면 같은 방식(fZoom(2, …))
+  const fZoom=(n,z,v)=>{const[s,ox,oy]=v?matchF1():normF(n),c=PH['f'+n].c,A0=ox+s*c[0],A1=oy+s*c[1];return[z*s,A0*(1-z)+z*ox,A1*(1-z)+z*oy]},f1Zoom=(z,fv)=>fZoom(1,z,fv);
+  const mpM=(m,[x,y])=>[m[1]+m[0]*x,m[2]+m[0]*y];
+  const zIn=i=>{const[a,b]=T.x[i],s0=a+.62*(b-a),e0=T.f[i][0]+.55;return 1+.9*(1-eo((P-s0)/(e0-s0)))};   // 들어오는 장면 확대 → 1
+  let P=0;
+
+  function render(p){
+    P=p;
+    // 0) 카드 펼침 + 화면 누름
+    const e=1-io(p/T.expand);
+    put(SC.hero.el,'clipPath',e>.001?`inset(${(e*11).toFixed(2)}vh ${(e*4).toFixed(2)}vw ${(e*4).toFixed(2)}vh ${(e*4).toFixed(2)}vw round ${(e*28).toFixed(1)}px)`:'none');
+    op(cap,1-sm(.5,.68,p));op(hint,1-sm(.04,.18,p));
+    // 영상이 있으면 사진(선명한 첫 장면 = 홈) → 알림이 뜨기 전에 영상으로 조용히 바뀜. 없으면 사진 세 장(홈 → 알림 → 마실 친구 첫 화면) + 누름 표시
+    const hv=VID.hero&&VID.hero.ready?VID.hero:null,vt=hv?pw(hv.keys,p):0;
+    if(hv)op(hv.el,sm(.45,.52,p));
+    op(hn,hv?0:sm(.52,.7,p));op(hs,hv?0:sm(1.3,1.4,p));
+    const tu=clamp((p-1.22)/.3);op(tap,!hv&&p>1.22&&p<1.52?(tu<.2?tu/.2:1-sm(.2,1,tu))*.9:0);
+    put(tap,'transform',`scale(${(.5+.9*tu).toFixed(3)})`);
+    // 1) 휴대폰이 떠올라 떠 있는 자리로
+    const um=(p-T.m1[0])/(T.m1[1]-T.m1[0]);
+    const st={hero:p<T.m1[0]?1:1-sm(.05,.45,um),key:0,f1:0,f2:0,f3:0,x1:0,o1:0,x2:0,o2:0,x3:0},z={hero:1.06-.06*io(p/T.expand),key:1,f1:1,f2:1,f3:1,x1:1,o1:1,x2:1,o2:1,x3:1};
+    let aq=null,ao=0,si=-1,so=0;const ch=[0,0,0];
+    let hq=PH.hero.q;
+    if(hv&&HT.quads){const a=HT.quads[clamp(Math.floor(vt*HT.fps+1e-3),0,HT.quads.length-1)];hq=[[a[0],a[1]],[a[2],a[3]],[a[4],a[5]],[a[6],a[7]]]}
+    const heroQ=hq.map(pt=>mp(SC.hero,z.hero,[W/2,H/2],pt)),keyQ=PH.key.q.map(pt=>mp(SC.key,1,null,pt));
+    // 누름 표시 자리(영상이 없을 때만): 영상 속 엄지가 누른 곳(알림 카드) — 화면 안 가로 64% · 세로 65%
+    if(!hv&&p<1.6){const[a,b,c,d]=heroQ,u=.64,v=.646,X=(1-v)*((1-u)*a[0]+u*b[0])+v*((1-u)*d[0]+u*c[0]),Y=(1-v)*((1-u)*a[1]+u*b[1])+v*((1-u)*d[1]+u*c[1]);put(tap,'left',X.toFixed(1)+'px');put(tap,'top',Y.toFixed(1)+'px')}
+    if(um>0&&p<T.x[0][0]){aq=lq(heroQ,keyQ,io((um-.05)/.8));ao=sm(0,.1,um);st.key=sm(.35,.75,um);op(ks,sm(.8,1,um))}
+    // 2) 장 전환 X0~X2: 앞 장면 휴대폰 → 흰 바탕 장 제목 옆(holdQ)에 멈춤 → 다음 사람 휴대폰
+    //    X0은 전환 영상이 있으면: 멈춘 휴대폰이 영상 첫 프레임과 겹친 채 영상으로 바뀌고, 영상이 여성 어르신 손까지 데려감
+    //    → 영상 마지막 프레임 = 마실 친구 장면 사진(같은 자리에 깔아 둠)으로 살짝 겹쳐 넘김
+    //    X1은 나가기 영상(o1)이 있으면: 마실 친구 손 영상 마지막 프레임에서 영상으로 바뀌어 휴대폰이 떠올라 흰 바탕 holdQ까지 감
+    //    → 영상 끝에서 같은 자리의 날아다니는 휴대폰(홈 화면)으로 바꿈(장 제목 옆에 멈춤)
+    //    → 전환 영상 2(x2)가 있으면 멈춘 휴대폰이 영상 첫 프레임과 겹친 채 영상으로 바뀌고, 영상이 시장 남성 손까지 데려감
+    //      영상 마지막 프레임 = 시장 장면 사진 띠(같은 자리 matchF1에 깔아 둠). 없으면 아래 일반 흐름의 뒷부분(멈춤 → 시장 남성 휴대폰)
+    const xv=VID.x1&&VID.x1.ready?VID.x1:null,fv=VID.f1&&VID.f1.ready?VID.f1:null,ov=VID.o1&&VID.o1.ready?VID.o1:null,x2v=VID.x2&&VID.x2.ready?VID.x2:null,f2v=VID.f2&&VID.f2.ready?VID.f2:null,o2v=VID.o2&&VID.o2.ready?VID.o2:null,x3v=VID.x3&&VID.x3.ready?VID.x3:null,f3v=VID.f3&&VID.f3.ready?VID.f3:null;let f1m=null,f2m=null,f3m=null;
+    for(let i=0;i<3;i++){
+      const[a,b]=T.x[i];if(p<a||p>=b)continue;let u=(p-a)/(b-a);
+      if(i===0&&xv){
+        aq=lq(keyQ,holdQ(),io((p-a)/.455));st.key=1-sm(a+.2,a+.52,p);op(ks,1-sm(a,a+.2,p));
+        ao=1-sm(XV.start-.06,XV.start+.02,p);si=0;so=sm(a+.16,a+.39,p);
+        ch[0]=sm(a+.36,a+.52,p)*(1-sm(XV.start+.12,XV.start+.28,p));
+        st.x1=sm(XV.start-.12,XV.start-.06,p)*(1-sm(b-.1,b,p));
+        st.f1=sm(b-.3,b-.2,p);f1m=matchF1();
+        continue;
+      }
+      //    X2도 같음: 나가기 영상 2(o2)로 시장 조작 영상 마지막 프레임에서 흰 바탕 holdQ까지 → 날아다니는 휴대폰(모임 첫 화면)
+      //    → 전환 영상 3(x3)이 있으면 그 영상으로 호숫가 두 어르신 손까지
+      let QA;const ovx=i===1&&ov||i===2&&o2v&&f2v,O=i===2?O2V:OV;
+      if(ovx){const oe=a+O.len,xn=i===1?x2v:x3v,XN=i===1?X2V:X3V,kp='f'+i,kn='f'+(i+1);st['o'+i]=sm(a-.02,a,p)*(1-sm(oe,oe+.03,p));
+        st[kp]=1-sm(a,a+.02,p);if(st[kp]>0){const m=fZoom(i,1,i===1?fv:f2v);if(i===1)f1m=m;else f2m=m}
+        if(p<oe){ch[i]=sm(a+O.title,a+O.title+.15,p);continue}
+        if(xn){const xs=a+XN.start;
+          aq=holdQ();si=i;so=1;ao=1-sm(xs-.06,xs+.02,p);
+          ch[i]=sm(a+O.title,a+O.title+.15,p)*(1-sm(xs+.12,xs+.28,p));
+          st['x'+(i+1)]=sm(xs-.12,xs-.06,p)*(1-sm(b-.1,b,p));
+          st[kn]=sm(b-.3,b-.2,p);if(i===1)f2m=matchF1();else f3m=matchF1();
+          continue}
+        u=.35+.65*(p-oe)/(b-oe)}   // 영상 뒤 = 일반 흐름의 멈춤(.35)부터
+      if(i===0){QA=keyQ;st.key=1-sm(.15,.4,u);op(ks,1-sm(0,.15,u))}
+      else if(!ovx){const k='f'+i;z[k]=1+.3*io(u/.4);st[k]=1-sm(.1,.38,u);
+        if(k==='f1'&&fv){f1m=f1Zoom(z[k],fv);QA=PH.f1.q.map(pt=>mpM(f1m,pt))}
+        else if(k==='f2'&&f2v){f2m=fZoom(2,z[k],f2v);QA=PH.f2.q.map(pt=>mpM(f2m,pt))}else QA=PH[k].q.map(pt=>mp(SC[k],z[k],SC[k].A,pt))}
+      const kb='f'+(i+1),kv=kb==='f1'?fv:kb==='f2'?f2v:kb==='f3'?f3v:null;z[kb]=zIn(i);st[kb]=sm(.66,.92,u);
+      let mb=null;if(kv){mb=fZoom(i+1,z[kb],kv);if(kb==='f1')f1m=mb;else if(kb==='f2')f2m=mb;else f3m=mb}
+      const QB=mb?PH[kb].q.map(pt=>mpM(mb,pt)):PH[kb].q.map(pt=>mp(SC[kb],z[kb],SC[kb].A,pt)),QC=holdQ();
+      aq=u<.35?lq(QA,QC,io(u/.35)):u<.6?QC:lq(QC,QB,io((u-.6)/.4));
+      ao=(i===0?1:sm(0,.1,u))*(1-sm(.86,1,u));
+      si=i;so=sm(.12,.3,u)*(1-sm(.78,.92,u));
+      ch[i]=(ovx?sm(a+O.title,a+O.title+.15,p):sm(.28,.4,u))*(1-sm(.58,.68,u));
+    }
+    // 3) 기능 장면 F1~F3
+    //    전환 영상 뒤 마실 친구 장면은 영상과 겹친 자리에서 원래 자리로 천천히 물러남(영상 속 카메라가 물러나던 흐름을 이음)
+    //    손 영상(f1)이 있으면 물러나지 않고 영상 자리 그대로 — 어르신이 휴대폰을 조작하는 영상이 스크롤을 따라 이어짐
+    for(let i=0;i<3;i++){const a=T.f[i][0],k='f'+(i+1),nx=T.x[i+1]?T.x[i+1][0]:Infinity;if(p>=a&&p<nx){st[k]=1;
+      if(i===0&&fv){z[k]=xv?1:zIn(i);f1m=f1Zoom(z[k],fv)}
+      else if(i===0&&xv){z[k]=1;if(p<a+.6){const m0=matchF1(),m1=normF1(),t=io((p-a-.02)/.58);f1m=m0.map((v,j)=>lerp(v,m1[j],t))}}
+      // 시장 장면(F2): 조작 영상(f2)이 있으면 F1처럼 전환 영상 2 자리 그대로, 없으면 영상과 겹친 자리에서 원래 자리로 천천히 물러남
+      else if(i===1&&f2v){z[k]=x2v&&ov?1:zIn(i);f2m=fZoom(2,z[k],f2v)}
+      else if(i===1&&x2v&&ov){z[k]=1;if(p<a+.6){const m0=matchF1(),m1=normF(2),t=io((p-a-.02)/.58);f2m=m0.map((v,j)=>lerp(v,m1[j],t))}}
+      // 모임 장면(F3): 걷는 영상(f3)이 있으면 F1 · F2처럼 전환 영상 3 자리 그대로, 없으면 영상과 겹친 자리에서 원래 자리로 천천히 물러남
+      else if(i===2&&f3v){z[k]=x3v&&o2v?1:zIn(i);f3m=fZoom(3,z[k],f3v)}
+      else if(i===2&&x3v&&o2v){z[k]=1;if(p<a+.6){const m0=matchF1(),m1=normF(3),t=io((p-a-.02)/.58);f3m=m0.map((v,j)=>lerp(v,m1[j],t))}}else z[k]=zIn(i)}}
+    if(p>=T.f[2][0])st.f3=1;
+    for(const k in SC)setScene(k,st[k],z[k],k==='f1'?f1m:k==='f2'?f2m:k==='f3'?f3m:null);
+    // 날아다니는 휴대폰
+    op(actor,aq?ao:0);
+    if(aq&&ao>0){put(body,'transform',homo(BQ,aq));put(scr,'transform',homo(SQ,aq));op(scr,so);scrImgs.forEach((im,j)=>op(im,j===si?1:0))}
+    chaps.forEach((c,i)=>op(c,ch[i]));
+    // 기능 장면의 글 · 카드 · 버튼 · 로고
+    let lg=0,lgBottom=false;
+    for(let i=0;i<3;i++){
+      const[a,b]=T.f[i],last=i===2,out=1-sm(b,b+.15,p),vis=p>a-.2&&out>0;   // 모임 장면 글도 끝(E)이 시작되면 사라짐
+      put(fgs[i],'visibility',vis?'visible':'hidden');
+      if(vis)BEATS[i].forEach(o=>{const v=sm(o.t,o.t+.24,p)*out;op(o.el,v);put(o.el,'transform',`translateY(${((1-sm(o.t,o.t+.24,p))*34).toFixed(1)}px)`)});
+      const g=cardGeo[i],S=SC['f'+(i+1)],em=eo((p-(a+.62))/.32),A0=S.A||[g.x,g.y];
+      const cx=lerp(A0[0],g.x,em),cy=lerp(A0[1],g.y,em),cs=.1+.9*em;
+      // 기능 장면 세 곳 모두 앱 화면 카드를 뺌(12/08 사용자 요청: F1 먼저, 이어서 F2 · F3) — 카드가 없으면 건너뜀
+      if(cards[i]){op(cards[i],sm(a+.62,a+.75,p)*out);
+      if(p>a+.5&&out>0){put(cards[i],'transform',`translate(${(cx-g.w/2).toFixed(1)}px,${(cy-g.h/2).toFixed(1)}px) scale(${cs.toFixed(4)})`);
+        const im=[...cards[i].children],n=im.length,t=clamp((p-(a+.95))/((b-.05)-(a+.95)))*(n-1),f=Math.floor(t);
+        im.forEach((el,j)=>op(el,j<=f?1:j===f+1?sm(.72,1,t-f):0))}}
+      const ht=i===0?a+FV.swipe:i===1?a+F2V.how:a+.95,hv=sm(ht,ht+.2,p)*out;op(hows[i],hv);put(hows[i],'visibility',hv>.05?'visible':'hidden');
+      const lv=sm(a+.1,a+.3,p)*out;if(lv>lg){lg=lv;lgBottom=last}
+    }
+    op(logo,lg);put(logo,'top',lgBottom?'auto':H*.11+'px');put(logo,'bottom',lgBottom?'5vh':'auto');
+    // 필름 끝(E): 흰 바탕이 모임 장면 위로 차오름(끝 영상이 오면 영상이 흰 화면까지 데려감) → 서비스 소개 첫 화면의 등장 모션을 스크롤로
+    //   빛 번짐 = 위에서 42% 내려오며 나타남 · 마실 서비스 소개 = 20px 아래에서 · 단어 = 흐림 16px · 24px 아래에서 차례로(서비스 소개 .w와 같은 값)
+    //   끝 영상(e)이 있으면: 걷는 영상 위에 겹친 끝 영상이 하늘 · 흰 바탕까지 데려감 → 영상 끝(VE.cut)에서 .fend로 겹쳐 넘김
+    //     빛 번짐은 처음에 영상 속 빛 번짐 자리 · 크기(화면 비율 따라 다름)에 맞춰 두었다가 서비스 소개 첫 화면 자리로 천천히 옮김 → 글이 차례로
+    {const a=T.e[0],ev=VID.e&&VID.e.ready&&f3v?VID.e:null,tb=ev?a+VE.cut:a;
+      if(VID.e)op(VID.e.el,ev&&p>=a-.004?1:0);
+      op(fend,ev?sm(tb,tb+.15,p):sm(a,a+.55,p));
+      if(p>tb){
+        if(ev){const[s,ox,oy]=matchF1(),sv=s*2047/1920,kg=eo(sm(tb+.05,tb+.6,p)),
+            L=ox+210*sv-W/2,Tp=oy+s*61.4-190*sv+190;   // 바탕 그림(1920×1080) 속 빛 번짐 = 왼쪽 210 · 위 -190 · 1500×560 → 화면 좌표
+          op(fglow,1);put(fglow,'transform',kg>.999?'translate(-50%,0%)':`translate(${lerp(L,-FGW/2,kg).toFixed(2)}px,${lerp(Tp,0,kg).toFixed(2)}px) scale(${lerp(1500*sv/FGW,1,kg).toFixed(4)},${lerp(sv,1,kg).toFixed(4)})`)}
+        else{const g=sm(a+.3,a+.9,p);op(fglow,g);put(fglow,'transform',`translate(-50%,${(-42*(1-eo(g))).toFixed(2)}%)`)}
+        const t1=ev?tb+.1:a+.5,fu=sm(t1,t1+.4,p);op(feb,fu);put(feb,'transform',`translateY(${(20*(1-eo(fu))).toFixed(1)}px)`);
+        let k=0;fws.forEach(el=>{const d=+(el.dataset.d||0),j=d?k++:fws.indexOf(el),t0=t1+.05+d+.055*j,w=sm(t0,t0+.5,p);
+          op(el,w);put(el,'filter',w>.998?'none':`blur(${(16*(1-w)).toFixed(1)}px)`);put(el,'transform',`translateY(${(24*(1-eo(w))).toFixed(1)}px)`)})}
+      const hv=ev?1-sm(a+VE.hd[0],a+VE.hd[1],p):1-sm(a+.25,a+.5,p);op(fhd,hv);put(fhd,'visibility',hv>.02?'visible':'hidden');siNav(1-hv)}
+    // 머리줄 글자색
+    //    전환 영상이 덮고 있는 동안은 창가가 밝아 어두운 글자 그대로, 마실 친구 장면(파란 그라디언트)이 드러나면 흰 글자
+    stage.dataset.tone=(st.f1>.5&&st.x1<.5&&p<T.x[1][0]+.6)||(st.o1>.5&&p<T.x[1][0]+OV.tone)||(st.x2>.5&&p>T.x[1][0]+X2V.start+X2V.tone)||(st.f2>.5&&p<T.x[2][0]+.6)||(st.o2>.5&&p<T.x[2][0]+O2V.tone)?'light':'dark';
+    // 손 영상(있을 때만): 장면 구간에 맞춰 재생 위치를 옮김
+    //    전환 영상은 보이기 전부터 자리를 맞춰 둠(뒤로 돌아왔을 때 끝 프레임이 비치지 않게)
+    if(p>.8)late();
+    for(const k in VID){const v=VID[k];if(!v.ready||!(st[k]||(k==='x1'||k==='f1')&&p>T.x[0][0]&&p<T.f[0][0]+.3||k==='o1'&&p>T.f[0][0]&&p<T.x[1][0]+.05||(k==='x2'||k==='f2')&&p>T.x[1][0]+OV.len&&p<T.f[1][0]+.3||k==='o2'&&p>T.f[1][0]&&p<T.x[2][0]+.05||(k==='x3'||k==='f3')&&p>T.x[2][0]+O2V.len&&p<T.f[2][0]+.3||k==='e'&&p>T.f[2][0]+1.2))continue;if(k!=='hero'&&k!=='e')op(v.el,1);const t=pw(v.keys,p);if(Math.abs(v.el.currentTime-t)>.02&&!v.el.seeking)v.el.currentTime=t}
+  }
+  // 손 영상 자리
+  //   스크롤 값 → 영상 초: 꺾은선(keys). 첫 장면은 알림이 다 뜬 때(HT.hold)를 p .8에, 엄지가 알림을 누르는 때(HT.touch)를 p 1.28에,
+  //   알림 자리에서 앱이 열려 시작 영상이 시작하는 때(HT.splash)를 p 1.43에, 마실 친구 첫 화면으로 바뀌는 때(HT.app)를 p 2.13에,
+  //   영상 끝(엄지가 다 돌아가 멈춤)을 떠오름 시작(T.m1[0])에 맞춤 → 마실 친구 첫 화면인 채로 휴대폰이 떠오름
+  const heroKeys=d=>[[.45,0],[.8,HT.hold],[1.28,HT.touch],[1.43,HT.splash],[2.13,HT.app],[T.m1[0],d]];
+  const pw=(K,p)=>{if(p<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(p<=K[i][0]){const[a,ta]=K[i-1],[b,tb]=K[i];return ta+(tb-ta)*(p-a)/(b-a)}return K[K.length-1][1]};
+  const VID={};let made=false;
+  // 전환 영상(7MB)은 첫 장면 영상을 다 받을 즈음(또는 스크롤이 p .8을 넘으면) 받기 시작
+  //   마실 친구 손 영상(5MB)도 같은 때 받음
+  const late=()=>{for(const k of['x1','f1','o1','x2','f2','o2','x3','f3','e']){const o=VID[k];if(o&&o.late){o.el.src=o.late;o.late=null}}};
+  const makeVids=()=>{if(made)return;made=true;
+  // 영상 구간 그림은 data-src로 두었다가 켜질 때(데스크톱) 한꺼번에 받음 — 휴대폰은 받지 않음
+  $$('img[data-src]',film).forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')});
+  fetch('film/img/hero-notif.json').then(r=>r.json()).then(j=>{const f=j.fps;HT.fps=f;if(j.hold)HT.hold=j.hold/f;HT.touch=j.touch/f;HT.splash=j.splash/f;HT.app=j.app/f;HT.quads=j.quads;
+    const o=VID.hero;if(o&&o.ready){o.keys=heroKeys(o.el.duration-.02);if(on)tick(true)}}).catch(()=>{});
+  for(const k in FILM_VIDEO){const src=FILM_VIDEO[k];if(!src)continue;
+    const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.setAttribute('aria-hidden','true');v.style.opacity=0;(k==='e'?SC.f3:SC[k]).pl.append(v);
+    const o=VID[k]={el:v,ready:false,keys:null,late:null};
+    if(k!=='hero')o.late=src;else v.src=src;
+    if(k==='hero')v.addEventListener('canplaythrough',late,{once:true});
+    v.addEventListener('loadeddata',()=>{const d=v.duration-.02,i=+k[1]-1;
+      // 전환 영상: XV.start에 0초 → 손에 내려앉는 88프레임(3.67초) → 마실 친구 장면 직전에 끝
+      // 마실 친구 손 영상: FV 꺾은선(동작 프레임에 글이 나오는 때를 맞춤)
+      o.keys=k==='hero'?heroKeys(d):k==='x1'?[[XV.start,0],[XV.touch,88/24],[T.f[0][0]-.04,d]]:k==='f1'?FV.keys.map(([dp,fr])=>[T.f[0][0]+dp,Math.min(d,fr/24)]):k==='o1'?OV.keys.map(([dp,fr])=>[T.x[1][0]+dp,Math.min(d,fr/24)]):k==='x2'?X2V.keys.map(([dp,fr])=>[T.x[1][0]+X2V.start+dp,Math.min(d,fr/24)]):k==='f2'?F2V.keys.map(([dp,fr])=>[T.f[1][0]+dp,Math.min(d,fr/24)]):k==='o2'?O2V.keys.map(([dp,fr])=>[T.x[2][0]+dp,Math.min(d,fr/24)]):k==='x3'?X3V.keys.map(([dp,fr])=>[T.x[2][0]+X3V.start+dp,Math.min(d,fr/24)]):k==='f3'?F3V.keys.map(([dp,fr])=>[T.f[2][0]+dp,Math.min(d,fr/24)]):k==='e'?VE.keys.map(([dp,fr])=>[T.e[0]+dp,Math.min(d,fr/24)]):[[T.x[i][0]+.6,0],[T.f[i][1],d]];
+      o.ready=true;if(on)tick(true)});
+    v.addEventListener('seeked',()=>{if(on&&o.ready)render(cur)})}};   // 스크롤이 멈춘 뒤에도 마지막 위치까지 따라옴
+
+  // 글 층 SVG 불러와 요소마다 나타날 때(박자)를 정함: 위에서 아래로 제목 → 부제 → 설명 → 말풍선/목록 → 카드(왼쪽부터)
+  let fgMade=false;const loadFg=()=>{if(fgMade)return;fgMade=true;
+  fgs.forEach((box,i)=>fetch(box.dataset.src).then(r=>r.text()).then(t=>{
+    box.innerHTML=t;const a=T.f[i][0];
+    BEATS[i]=[...box.querySelectorAll('[data-i]')].filter(el=>el.tagName.toLowerCase()!=='mask').map(el=>{
+      let bb;try{bb=el.getBBox()}catch(_){bb={x:0,y:0}}
+      const y=bb.y,beat=y<190?0:y<300?1:y<480?2:y<700?3:y<870?4:5,stag=beat===5?clamp((bb.x-150)/206,0,3)*.1:0;
+      // 마실 친구 장면의 말풍선(박자 3 = 보낸 말 · 4 = 마실 친구 답)은 손 영상 동작(FV)에 맞춤
+      //  시장 장면도 조작 영상 동작(F2V)에 맞춤: 3 = 보낸 말 · 4 = 마실 답 · 5 = 장소 카드(고개를 들어 가게 쪽을 볼 때)
+      el.style.opacity=0;return{el,t:i===0&&beat===3?a+FV.send:i===0&&beat===4?a+FV.reply:i===1&&beat===3?a+F2V.send:i===1&&beat===4?a+F2V.reply:i===1&&beat===5?a+F2V.cards+stag:a+.08+.16*beat+stag}});
+    tick(true)}))};
+
+  // 스크롤 → 부드럽게 따라가는 값으로 그림
+  let cur=0,raf=0;
+  const target=()=>(scrollY-top0)/H;
+  const step=()=>{const tg=target(),d=tg-cur;cur=Math.abs(d)<.0008?tg:cur+d*.2;render(cur);raf=cur===tg?0:requestAnimationFrame(step)};
+  const tick=jump=>{if(!on)return;if(jump){cur=target();render(cur)}if(!raf)raf=requestAnimationFrame(step)};
+  const setOn=()=>{on=root.classList.contains('film-on');if(on){makeVids();loadFg();fit();tick(true)}};   // 휴대폰에서는 영상 · 글 층을 받지 않음
+  addEventListener('scroll',()=>tick(),{passive:true});
+  addEventListener('resize',()=>{if(on){fit();tick(true)}});
+  new MutationObserver(setOn).observe(root,{attributes:true,attributeFilter:['class']});
+  addEventListener('load',()=>{if(on){fit();tick(true)}});
+  setOn();
+
+  // 사용법 영상: 데스크톱에서는 기능 쇼케이스(.show)를 팝업 안으로 옮기고, 휴대폰 화면 폭이면 원래 자리로
+  const shows=[...document.querySelectorAll('section.feat .show')],homes=shows.map(sh=>[sh.parentNode,sh.nextSibling]);
+  const dlg=[1,2,3].map(i=>document.getElementById('howto-'+i));
+  const moveShows=()=>shows.forEach((sh,i)=>{const d=dlg[i];if(!d)return;
+    if(on){if(sh.parentNode!==d.querySelector('.hb'))d.querySelector('.hb').append(sh)}
+    else{if(d.open)d.close();if(sh.parentNode!==homes[i][0])homes[i][0].insertBefore(sh,homes[i][1])}});
+  new MutationObserver(moveShows).observe(root,{attributes:true,attributeFilter:['class']});moveShows();
+  hows.forEach((b,i)=>b.addEventListener('click',()=>{const d=dlg[i];d.showModal();requestAnimationFrame(()=>dispatchEvent(new Event('resize')))}));
+  dlg.forEach(d=>{if(!d)return;d.querySelector('.hx').addEventListener('click',()=>d.close());
+    d.addEventListener('click',e=>{if(e.target===d)d.close()});
+    d.addEventListener('close',()=>{const v=d.querySelector('video');if(v)v.pause()})});
+})();
+</script>
+<script>
+/* 서비스 소개 이어 붙이기: si/index.html(= ../service-intro)을 불러와 #si 섀도 DOM에 담는다(그 페이지를 고치면 여기도 그대로 따라옴).
+   글 · 사진 주소 앞에 si/를 붙이고, CSS는 :root · body → :host, main → .si-main(포트폴리오 CSS와 서로 섞이지 않음).
+   서비스 소개 스크립트도 그대로 돌리되 document 대신 섀도 루트에서 찾고, 머리 메뉴 그림자는 서비스 소개 첫 화면 기준으로 잰다.
+   메뉴 링크(#problem 등)는 섀도 안 자리로 직접 스크롤. 휴대폰(영상 없음)에서는 서비스 소개에 닿으면 머리 메뉴가 나타남 */
+(async()=>{
+  const host=document.getElementById('si');if(!host)return;
+  const BASE='si/',de=document.documentElement;
+  let html;
+  try{const r=await fetch(BASE+'index.html',{cache:'no-cache'});if(!r.ok)throw new Error(r.status);html=await r.text()}
+  catch(e){console.warn('서비스 소개를 불러오지 못함',e);host.remove();return}
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  const abs=u=>!u||/^(#|[a-z][a-z0-9+.-]*:|\/)/i.test(u.trim());
+  doc.querySelectorAll('[src],[poster],[href],[data-img]').forEach(el=>{
+    for(const a of ['src','poster','data-img']){const v=el.getAttribute(a);if(v!=null&&!abs(v))el.setAttribute(a,BASE+v)}
+    const h=el.getAttribute('href');if(h!=null&&!abs(h)&&el.tagName!=='LINK')el.setAttribute('href',BASE+h)});
+  let css=[...doc.querySelectorAll('style')].map(x=>x.textContent).join('\n')
+    .replace(/:root\s*\{/,':host{')
+    .replace(/(^|\})\s*html\s*\{[^}]*\}/,'$1')
+    .replace(/(^|\})\s*body\s*\{/,'$1:host{display:block;line-height:normal;')
+    .replace(/(^|\})\s*main\s*\{/,'$1.si-main{');
+  css+='\n:host{background:none}\n.hero{visibility:var(--si-hero,visible)}\n.nav{opacity:var(--si-nav,1);pointer-events:var(--si-navpe,auto);transition:box-shadow .3s,opacity .25s}\n.si-main{overflow:clip}\n';
+  const R=host.attachShadow({mode:'open'});
+  const st=document.createElement('style');st.textContent=css;R.append(st);
+  const ROOT=document.createElement('div');ROOT.className='si-root js';
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)ROOT.classList.add('reduce');
+  const nav=doc.querySelector('header.nav'),main=doc.querySelector('main');
+  if(nav)ROOT.append(document.importNode(nav,true));
+  const M=document.createElement('div');M.className='si-main';
+  M.append(...[...main.childNodes].map(n=>document.importNode(n,true)));
+  ROOT.append(M);R.append(ROOT);
+  const code=[...doc.querySelectorAll('body script')].map(x=>x.textContent).join('\n;\n')
+    .replace(/document\.documentElement/g,'ROOT')
+    .replace(/\(s,\s*c\s*=\s*document\)/g,'(s, c = R)')
+    .replace(/document\.querySelector\(/g,'R.querySelector(')
+    .replace(/(['"`])main\s*>\s*section\[id\]\1/g,"'.si-main > section[id]'")
+    .replace(/scrollY\s*>\s*8/g,'(-HOST.getBoundingClientRect().top) > 8');
+  try{new Function('R','ROOT','HOST',code)(R,ROOT,host)}catch(e){console.warn('서비스 소개 스크립트 오류',e)}
+  R.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();
+    const id=decodeURIComponent(a.getAttribute('href').slice(1)),t=id&&id!=='top'?R.getElementById(id):null;
+    scrollTo({top:t?scrollY+t.getBoundingClientRect().top-60:0,behavior:'smooth'})});
+  const navVis=()=>{if(de.classList.contains('film-on'))return;const v=host.getBoundingClientRect().top<=1?1:0;host._nv=undefined;
+    host.style.setProperty('--si-nav',v);host.style.setProperty('--si-navpe',v?'auto':'none')};
+  addEventListener('scroll',navVis,{passive:true});addEventListener('resize',navVis);navVis();
+})();
+</script>
+
+</body>
+</html>
