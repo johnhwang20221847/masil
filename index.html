@@ -186,7 +186,7 @@ section{position:relative}
 .fchap span{display:block;margin-top:14px;font-size:clamp(20px,1.8vw,28px);font-weight:600;color:#8B95A1;letter-spacing:-.02em}
 /* 머리줄 · 왼쪽 눈금 — 장면 밝기에 따라 글자색(data-tone) */
 .fhd{position:absolute;inset:0 0 auto;height:72px;padding:0 3vw;display:flex;align-items:center;justify-content:space-between;z-index:5;color:#191F28;transition:color .35s}
-.fhd .lg{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;letter-spacing:-.01em;color:inherit;text-decoration:none}
+.fhd .lg{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;letter-spacing:-.01em;color:inherit;text-decoration:none;transition:color .25s,text-shadow .25s}
 .fhd .lg img{width:24px;height:auto}
 .fhd nav{display:flex;gap:30px;font-size:14px;font-weight:500}
 .fhd nav a{color:inherit;text-decoration:none;opacity:.78}
@@ -205,6 +205,22 @@ section{position:relative}
 @media (max-width:1100px){.fend .fh1{font-size:80px}.fend .fsub{font-size:34px}}
 .fstage[data-tone=light] .fhd{color:#fff}
 .fstage[data-tone=light] .fhd{text-shadow:0 1px 10px rgba(0,0,0,.18)}
+/* 첫 장면이 화면 가득 커지면 로고 뒤 = 어르신 머리(거의 검정) → 로고 글자만 흰색. 오른쪽 Features 뒤는 밝아서 그대로(render의 data-ltone · 12/09) */
+.fstage[data-ltone=light] .fhd .lg{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.25)}
+/* 첫 접속 로고 인트로(데스크톱 · 노트북 첫 화면, html.intro-on일 때만 · 12/09) — 스크롤 영상이 준비되는 동안 보이고 스크롤은 잠김
+   점 4개가 차례로 톡 나타남(.go) → 선은 스크립트가 받은 만큼 그림(.iln 마스크) → .out: 흰 바탕이 걷히고 로고는 머리줄 로고 자리로 */
+.intro{display:none}
+html.intro-on{overflow:hidden;scrollbar-gutter:stable}
+.intro-on .intro{display:block;position:fixed;inset:0;z-index:1000}
+.intro .ibg{position:absolute;inset:0;background:#fff;transition:opacity .62s .1s ease}
+.intro .ilogo{position:absolute;left:calc(50% - 46px);top:calc(48% - 51.5px);width:92px;height:103px;overflow:visible;transform-origin:50% 50%;transition:transform .8s cubic-bezier(.65,0,.3,1)}
+.intro .idot{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .42s cubic-bezier(.34,1.56,.64,1)}
+.intro.go .idot{transform:scale(1)}
+.intro .imsg{position:absolute;left:0;right:0;top:calc(48% + 72px);margin:0;text-align:center;font-size:14px;font-weight:500;letter-spacing:-.01em;color:#8B95A1;opacity:0;transition:opacity .5s}
+.intro .imsg.on{opacity:1}
+.intro.out{pointer-events:none}
+.intro.out .ibg,.intro.out .imsg{opacity:0}
+.intro-on .fhd .lg img{visibility:hidden}
 /* 사용법 영상 팝업 — 원래 기능 쇼케이스(.show)를 그대로 옮겨 담음 */
 .howto{margin:auto;border:0;padding:0;border-radius:28px;width:min(940px,92vw);max-height:94vh;background:#fff;color:var(--text);box-shadow:0 40px 100px -30px rgba(0,0,0,.45);overflow:auto}
 .howto::backdrop{background:rgba(15,17,20,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -222,7 +238,12 @@ section{position:relative}
 </style>
 </head>
 <body>
-<script>(function(){var d=document.documentElement,m=matchMedia('(min-width:1024px) and (prefers-reduced-motion: no-preference)');d.classList.add('js');function f(){d.classList.toggle('film-on',m.matches)}f();m.addEventListener('change',f)})()</script>
+<script>(function(){var d=document.documentElement,m=matchMedia('(min-width:1024px) and (prefers-reduced-motion: no-preference)');d.classList.add('js');function f(){d.classList.toggle('film-on',m.matches)}f();m.addEventListener('change',f);
+// 첫 접속 로고 인트로(아래 #intro): 데스크톱 · 노트북에서만. 맨 위에서 시작(주소에 #이 있으면 그 자리), 무슨 일이 있어도 15초 뒤에는 풀림
+if(m.matches){d.classList.add('intro-on');window.MASIL_INTRO=new Promise(function(r){window.MASIL_INTRO_DONE=r});if(!location.hash&&'scrollRestoration' in history)history.scrollRestoration='manual';setTimeout(function(){d.classList.remove('intro-on');window.MASIL_INTRO_DONE()},15000)}})()</script>
+<!-- 첫 접속 로고 인트로(데스크톱 · 노트북 첫 화면, html.intro-on일 때만 · 12/09): 스크롤 영상을 받는 동안 마실 로고 점 4개가 나타나고
+     받은 만큼 점 사이 선이 이어짐 → 다 이어지면 로고가 머리줄 로고 자리로 옮겨 가며 첫 장면이 열림. 로고 = assets/symbol.svg 그대로(id 앞에 i_) + 선마다 마스크 -->
+<div class="intro" id="intro" aria-hidden="true"><div class="ibg"></div><svg class="ilogo" viewBox="0 0 375 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"> <g filter="url(#i_filter0_n_583_48)"> <path mask="url(#i_m0)" d="M60.0234 135.312C67.2318 138.1 75.373 136.912 81.4839 132.181L162.836 69.1988C168.947 64.4677 172.137 56.8836 171.243 49.2068L199.151 85.2542C191.943 82.4664 183.801 83.6544 177.69 88.3855L96.3381 151.368C90.2272 156.099 87.0378 163.683 87.9311 171.36L60.0234 135.312Z" fill="url(#i_paint0_linear_583_48)"/> </g> <g filter="url(#i_filter1_n_583_48)"> <path mask="url(#i_m1)" d="M253.297 66.1562C249.437 72.8519 249.362 81.079 253.1 87.8431L314.098 198.22C317.837 204.985 324.842 209.3 332.565 209.594L292.665 231.644C296.525 224.949 296.599 216.722 292.861 209.957L231.863 99.5796C228.125 92.8154 221.12 88.5009 213.397 88.2064L253.297 66.1562Z" fill="url(#i_paint1_linear_583_48)"/> </g> <g filter="url(#i_filter2_n_583_48)"> <path mask="url(#i_m2)" d="M313.906 294.383C306.773 291.408 298.604 292.384 292.371 296.954L218.311 351.265C212.079 355.835 208.693 363.334 209.386 371.031L182.427 334.269C189.56 337.244 197.729 336.268 203.962 331.698L278.022 277.387C284.254 272.816 287.64 265.318 286.947 257.621L313.906 294.383Z" fill="url(#i_paint2_linear_583_48)"/> </g> <g filter="url(#i_filter3_n_583_48)"> <path mask="url(#i_m3)" d="M126.289 354.656C129.853 347.798 129.568 339.576 125.538 332.982L63.3047 231.145C59.2748 224.551 52.0874 220.546 44.3589 220.589L83.2582 196.817C79.6942 203.675 79.9794 211.898 84.0093 218.492L146.243 320.329C150.273 326.923 157.46 330.928 165.188 330.884L126.289 354.656Z" fill="url(#i_paint3_linear_583_48)"/> </g> <circle class="idot" cx="44.1176" cy="176.477" r="44.1176" fill="#FC02C4"/> <circle class="idot" cx="215.055" cy="44.1176" r="44.1176" fill="#2521D4"/> <circle class="idot" cx="330.883" cy="253.68" r="44.1176" fill="#FD99B4"/> <circle class="idot" cx="165.43" cy="374.993" r="44.1176" fill="#0BA2AA"/> <defs><mask id="i_m0" maskUnits="userSpaceOnUse" x="-40" y="-40" width="455" height="500"><line class="iln" x1="34.6" y1="183.8" x2="224.5" y2="36.8" stroke="#fff" stroke-width="150" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask><mask id="i_m1" maskUnits="userSpaceOnUse" x="-40" y="-40" width="455" height="500"><line class="iln" x1="209.3" y1="33.6" x2="336.7" y2="264.2" stroke="#fff" stroke-width="150" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask><mask id="i_m2" maskUnits="userSpaceOnUse" x="-40" y="-40" width="455" height="500"><line class="iln" x1="340.6" y1="246.6" x2="155.8" y2="382.1" stroke="#fff" stroke-width="150" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask><mask id="i_m3" maskUnits="userSpaceOnUse" x="-40" y="-40" width="455" height="500"><line class="iln" x1="171.7" y1="385.2" x2="37.9" y2="166.2" stroke="#fff" stroke-width="150" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask> <filter id="i_filter0_n_583_48" x="60.0234" y="49.2031" width="139.125" height="122.156" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"> <feFlood flood-opacity="0" result="BackgroundImageFix"/> <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/> <feTurbulence type="fractalNoise" baseFrequency="0.66666668653488159 0.66666668653488159" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" /> <feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" /> <feComponentTransfer in="alphaNoise" result="coloredNoise1"> <feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/> </feComponentTransfer> <feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" /> <feFlood flood-color="rgba(255, 255, 255, 0.75)" result="color1Flood" /> <feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" /> <feMerge result="effect1_noise_583_48"> <feMergeNode in="shape" /> <feMergeNode in="color1" /> </feMerge> </filter> <filter id="i_filter1_n_583_48" x="213.398" y="66.1562" width="119.164" height="165.484" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"> <feFlood flood-opacity="0" result="BackgroundImageFix"/> <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/> <feTurbulence type="fractalNoise" baseFrequency="0.66666668653488159 0.66666668653488159" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" /> <feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" /> <feComponentTransfer in="alphaNoise" result="coloredNoise1"> <feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/> </feComponentTransfer> <feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" /> <feFlood flood-color="rgba(255, 255, 255, 0.75)" result="color1Flood" /> <feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" /> <feMerge result="effect1_noise_583_48"> <feMergeNode in="shape" /> <feMergeNode in="color1" /> </feMerge> </filter> <filter id="i_filter2_n_583_48" x="182.43" y="257.617" width="131.477" height="113.414" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"> <feFlood flood-opacity="0" result="BackgroundImageFix"/> <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/> <feTurbulence type="fractalNoise" baseFrequency="0.66666668653488159 0.66666668653488159" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" /> <feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" /> <feComponentTransfer in="alphaNoise" result="coloredNoise1"> <feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/> </feComponentTransfer> <feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" /> <feFlood flood-color="rgba(255, 255, 255, 0.75)" result="color1Flood" /> <feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" /> <feMerge result="effect1_noise_583_48"> <feMergeNode in="shape" /> <feMergeNode in="color1" /> </feMerge> </filter> <filter id="i_filter3_n_583_48" x="44.3594" y="196.82" width="120.828" height="157.836" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"> <feFlood flood-opacity="0" result="BackgroundImageFix"/> <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/> <feTurbulence type="fractalNoise" baseFrequency="0.66666668653488159 0.66666668653488159" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" /> <feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" /> <feComponentTransfer in="alphaNoise" result="coloredNoise1"> <feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/> </feComponentTransfer> <feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" /> <feFlood flood-color="rgba(255, 255, 255, 0.75)" result="color1Flood" /> <feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" /> <feMerge result="effect1_noise_583_48"> <feMergeNode in="shape" /> <feMergeNode in="color1" /> </feMerge> </filter> <linearGradient id="i_paint0_linear_583_48" x1="73.9773" y1="153.336" x2="185.197" y2="67.2305" gradientUnits="userSpaceOnUse"> <stop stop-color="#FC02C4"/> <stop offset="0.157799" stop-color="#F673DE"/> <stop offset="0.192581" stop-color="#F673DE" stop-opacity="0.92"/> <stop offset="0.438516" stop-color="#F673DE" stop-opacity="0.38"/> <stop offset="0.561484" stop-color="#316FEA" stop-opacity="0.38"/> <stop offset="0.807419" stop-color="#316FEA" stop-opacity="0.92"/> <stop offset="0.842201" stop-color="#316FEA"/> <stop offset="1" stop-color="#2521D4"/> </linearGradient> <linearGradient id="i_paint1_linear_583_48" x1="233.347" y1="77.1813" x2="312.615" y2="220.619" gradientUnits="userSpaceOnUse"> <stop stop-color="#2521D4"/> <stop offset="0.135433" stop-color="#316FEA"/> <stop offset="0.207806" stop-color="#316FEA" stop-opacity="0.92"/> <stop offset="0.441561" stop-color="#316FEA" stop-opacity="0.38"/> <stop offset="0.558439" stop-color="#F7B3C5" stop-opacity="0.38"/> <stop offset="0.792194" stop-color="#F7B3C5" stop-opacity="0.92"/> <stop offset="0.864567" stop-color="#F7B3C5"/> <stop offset="1" stop-color="#FD99B4"/> </linearGradient> <linearGradient id="i_paint2_linear_583_48" x1="300.427" y1="276.002" x2="195.906" y2="352.65" gradientUnits="userSpaceOnUse"> <stop stop-color="#FD99B4"/> <stop offset="0.171243" stop-color="#F7B3C5"/> <stop offset="0.183429" stop-color="#F7B3C5" stop-opacity="0.92"/> <stop offset="0.436686" stop-color="#F7B3C5" stop-opacity="0.38"/> <stop offset="0.563314" stop-color="#6ECBD0" stop-opacity="0.38"/> <stop offset="0.816571" stop-color="#6ECBD0" stop-opacity="0.92"/> <stop offset="0.828757" stop-color="#6ECBD0"/> <stop offset="1" stop-color="#0BA2AA"/> </linearGradient> <linearGradient id="i_paint3_linear_583_48" x1="145.739" y1="342.77" x2="63.8085" y2="208.703" gradientUnits="userSpaceOnUse"> <stop stop-color="#0BA2AA"/> <stop offset="0.141263" stop-color="#6ECBD0"/> <stop offset="0.203837" stop-color="#6ECBD0" stop-opacity="0.92"/> <stop offset="0.440767" stop-color="#6ECBD0" stop-opacity="0.38"/> <stop offset="0.559233" stop-color="#F673DE" stop-opacity="0.38"/> <stop offset="0.796163" stop-color="#F673DE" stop-opacity="0.92"/> <stop offset="0.858737" stop-color="#F673DE"/> <stop offset="1" stop-color="#FC02C4"/> </linearGradient> </defs> </svg><p class="imsg">스크롤 영상을 불러오고 있어요</p></div>
 
 <!-- 00 스크롤 영상 (데스크톱 · 노트북). 휴대폰에서는 아래 01 HERO부터 원래대로 -->
 <section class="film" id="film" aria-label="마실 소개 — 스크롤하면 장면이 이어지는 영상">
@@ -435,7 +456,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
   //  e = 필름 끝(12/08): 모임 장면 → 끝 영상(하늘 → 흰 바탕 + 빛 번짐, 영상 7) → 서비스 소개 첫 화면(빛 번짐 · 마실 서비스 소개 · Daily Problem) → 고정이 풀림
   //      끝 영상을 넣으며 e 끝 · end를 .6 늘림(글이 다 뜬 뒤 '문제'가 아래에서 올라오도록 같은 간격 유지)
   const T={expand:.7,m1:[2.3,3.5],x:[[4.05,5.95],[8.15,10.9],[13.1,15.85]],f:[[5.95,8.15],[10.9,13.1],[15.85,18.05]],e:[18.05,20.45],end:20.8};
-  const XV={start:4.83,touch:5.67};   // 영상 0초 · 손에 다 내려앉은 3.67초(88프레임)가 오는 스크롤 값
+  const XV={start:4.83,touch:5.67,dark:5.5};   // 영상 0초 · 손에 다 내려앉은 3.67초(88프레임)가 오는 스크롤 값 · 로고 뒤가 방 안(어두움)으로 바뀌는 값(화면 크기 다섯 가지에서 재니 5.49~5.50 · 12/09)
   // 손이 움직이는 영상(스크롤로 재생 위치를 옮김, 모든 프레임 키프레임). 비어 있으면 사진 그대로
   //  hero = 남성 어르신 영상에 홈(기본 배경화면 · 마실 아이콘) → 마실 친구 알림 → 알림 누름 → 시작 화면 → 마실 친구 첫 화면을 합성(film/make_hero_notif.py)
   //  x1   = 전환 영상 1: 장 제목 옆 떠 있는 휴대폰 → 여성 어르신 손(film/make_trans1.py로 마실 친구 화면 합성)
@@ -689,10 +710,12 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
       const hv=ev?1-sm(a+VE.hd[0],a+VE.hd[1],p):1-sm(a+.25,a+.5,p);op(fhd,hv);put(fhd,'visibility',hv>.02?'visible':'hidden');siNav(1-hv)}
     // 머리줄 글자색
     //    전환 영상이 덮고 있는 동안은 창가가 밝아 어두운 글자 그대로, 마실 친구 장면(파란 그라디언트)이 드러나면 흰 글자
+    //    로고만 흰 글자(오른쪽 Features 뒤는 밝아 그대로): ① 커지는 첫 장면의 위 가장자리(e×11vh)가 머리줄 가운데(36px)를 넘어 로고가
+    //    어르신 머리 앞에 오고, 첫 장면이 반 넘게 보이는 동안 ② 전환 영상 1이 방 안(왼쪽 위 책장 · 어두움)에 닿은 뒤 마실 친구 장면 흰 글자로 이어질 때까지
+    stage.dataset.ltone=(e*.11*innerHeight<36&&st.hero>.5)||(xv&&p>XV.dark&&p<T.f[0][0]+.3)?'light':'dark';
     stage.dataset.tone=(st.f1>.5&&st.x1<.5&&p<T.x[1][0]+.6)||(st.o1>.5&&p<T.x[1][0]+OV.tone)||(st.x2>.5&&p>T.x[1][0]+X2V.start+X2V.tone)||(st.f2>.5&&p<T.x[2][0]+.6)||(st.o2>.5&&p<T.x[2][0]+O2V.tone)?'light':'dark';
-    // 손 영상(있을 때만): 장면 구간에 맞춰 재생 위치를 옮김
+    // 손 영상(받아 둔 것만): 장면 구간에 맞춰 재생 위치를 옮김 — 영상마다 쓰이기 시작하는 스크롤 값은 아래 NEED와 같게 둘 것
     //    전환 영상은 보이기 전부터 자리를 맞춰 둠(뒤로 돌아왔을 때 끝 프레임이 비치지 않게)
-    if(p>.8)late();
     for(const k in VID){const v=VID[k];if(!v.ready||!(st[k]||(k==='x1'||k==='f1')&&p>T.x[0][0]&&p<T.f[0][0]+.3||k==='o1'&&p>T.f[0][0]&&p<T.x[1][0]+.05||(k==='x2'||k==='f2')&&p>T.x[1][0]+OV.len&&p<T.f[1][0]+.3||k==='o2'&&p>T.f[1][0]&&p<T.x[2][0]+.05||(k==='x3'||k==='f3')&&p>T.x[2][0]+O2V.len&&p<T.f[2][0]+.3||k==='e'&&p>T.f[2][0]+1.2))continue;if(k!=='hero'&&k!=='e')op(v.el,1);const t=pw(v.keys,p);if(Math.abs(v.el.currentTime-t)>.02&&!v.el.seeking)v.el.currentTime=t}
   }
   // 손 영상 자리
@@ -701,26 +724,92 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
   //   영상 끝(엄지가 다 돌아가 멈춤)을 떠오름 시작(T.m1[0])에 맞춤 → 마실 친구 첫 화면인 채로 휴대폰이 떠오름
   const heroKeys=d=>[[.45,0],[.8,HT.hold],[1.28,HT.touch],[1.43,HT.splash],[2.13,HT.app],[T.m1[0],d]];
   const pw=(K,p)=>{if(p<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(p<=K[i][0]){const[a,ta]=K[i-1],[b,tb]=K[i];return ta+(tb-ta)*(p-a)/(b-a)}return K[K.length-1][1]};
-  const VID={};let made=false;
-  // 전환 영상(7MB)은 첫 장면 영상을 다 받을 즈음(또는 스크롤이 p .8을 넘으면) 받기 시작
-  //   마실 친구 손 영상(5MB)도 같은 때 받음
-  const late=()=>{for(const k of['x1','f1','o1','x2','f2','o2','x3','f3','e']){const o=VID[k];if(o&&o.late){o.el.src=o.late;o.late=null}}};
+  const VID={};let made=false,later=[];
+  const setSrc=im=>{im.src=im.dataset.src;im.removeAttribute('data-src')};
+  const afterHero=()=>{later.forEach(setSrc);later=[]};   // 첫 장면 영상을 다 받은 뒤: 뒤 장면 사진(글 층 SVG는 해석이 무거워 처음부터 받음 — 인트로 중에 끝나도록)
+  // 영상은 장면 순서대로 하나씩 통째로 받아(blob) 메모리에서 재생(12/09)
+  //   예전: 첫 장면 영상을 받는 도중 나머지 9개를 한꺼번에 받기 시작 → 서로 속도를 나눠 써 첫 장면도 늦고,
+  //        다 받기 전에 스크롤하면 아직 안 받은 곳을 그때 받느라 멈칫함(50Mbps 첫 접속에서 67MB를 다 받기까지 약 15초)
+  //   이제: hero → x1 → f1 → o1 → x2 → f2 → o2 → x3 → f3 → e 순서로 하나씩 → 다 받은 영상은 앞뒤로 스크롤해도 다시 받지 않음
+  const ORDER=['hero','x1','f1','o1','x2','f2','o2','x3','f3','e'];
+  //  영상마다 처음 쓰이는 스크롤 값(render 끝 for 문의 조건과 같게 둘 것)
+  const NEED={hero:0,x1:T.x[0][0],f1:T.x[0][0],o1:T.f[0][0],x2:T.x[1][0]+OV.len,f2:T.x[1][0]+OV.len,o2:T.f[1][0],x3:T.x[2][0]+O2V.len,f3:T.x[2][0]+O2V.len,e:T.f[2][0]+1.2};
+  const LD={size:{},base:0,got:0,t1:0,done:0,n:0,h:[]};   // 영상 크기 · 다 받은 영상 바이트 합 · 지금까지 받은 바이트 · 첫 바이트 시각 · 다 받은 수 · [시각, 받은 바이트] 표본
+  const loadVids=async()=>{
+    const ks=ORDER.filter(k=>VID[k]);LD.n=ks.length;
+    await Promise.all(ks.map(k=>fetch(FILM_VIDEO[k],{method:'HEAD'}).then(r=>{LD.size[k]=+r.headers.get('content-length')||7e6}).catch(()=>{LD.size[k]=7e6})));
+    for(const k of ks){const o=VID[k],url=FILM_VIDEO[k];let got=0;
+      try{const r=await fetch(url);if(!r.ok)throw new Error(r.status);let blob;
+        if(r.body&&r.body.getReader){const rd=r.body.getReader(),parts=[];
+          for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.byteLength;
+            const now=performance.now();if(!LD.t1)LD.t1=now;LD.got=LD.base+got;
+            const h=LD.h;if(!h.length||now-h[h.length-1][0]>50){h.push([now,LD.got]);if(h.length>60)h.shift()}}
+          blob=new Blob(parts,{type:'video/mp4'})}
+        else blob=await r.blob();
+        o.el.src=URL.createObjectURL(blob)}
+      catch(e){o.el.src=url}   // 통째로 못 받으면 예전처럼 주소로(조금씩 받으며 재생)
+      LD.base+=Math.max(got,LD.size[k]);LD.got=LD.base;LD.done++;
+      if(k==='hero')afterHero()}
+    afterHero()};   // 첫 장면 영상이 없거나 못 받았어도 뒤 장면 사진은 받음(한 번만 — 두 번째부터는 빈 목록)
+  // 인트로를 끝내도 되는 정도(0~1): 첫 장면 영상을 다 받았고, 남은 영상이 '한 화면을 1초에 넘기는' 빠르기로 내려도
+  //  그 장면에 닿기 SAFE초 전에 도착하면 1. 받는 빠르기 = 최근 1.2초 동안 받은 양(처음엔 그림 · 글꼴과 나눠 써서
+  //  평균은 실제보다 느리게 잡힘 — 평균과 최근 중 빠른 쪽)
+  const PACE=1,SAFE=.4;
+  const ready=()=>{if(!LD.t1)return 0;const hv=VID.hero&&VID.hero.ready;
+    if(LD.done>=LD.n)return hv?1:.99;
+    const now=performance.now(),dt=(now-LD.t1)/1000;let B=dt>.2?LD.got/dt:0;
+    const o=LD.h.find(([t])=>now-t<=1200);if(o&&now-o[0]>600)B=Math.max(B,(LD.got-o[1])/((now-o[0])/1000));
+    let cum=0,need=0;for(const k of ORDER){if(!LD.size[k])continue;cum+=LD.size[k];need=Math.max(need,k==='hero'?cum:cum-B*Math.max(0,NEED[k]*PACE-SAFE))}
+    const r=Math.min(1,LD.got/need);return r>=1&&!hv?.99:r};
+  // 첫 접속 로고 인트로(#intro, html.intro-on — 데스크톱 · 노트북 첫 화면에서만)
+  //   점 4개가 차례로 나타남 → ready()만큼 점 사이 선 4개가 이어짐(선 하나 = 25%, 너무 빨리 그려지지 않게 LINE초 이상)
+  //   → 다 이어지면 로고가 머리줄 로고 자리로 작아지며 옮겨 가고 흰 바탕이 걷혀 첫 장면이 열림 → 스크롤 풀림
+  //   최대 MAX초(그 뒤로는 뒤에서 장면 순서대로 계속 받음), 같은 창에서 다시 오면 점 · 선을 짧게
+  const intro=document.getElementById('intro');let introRun=false,introEnd=null;
+  const runIntro=()=>{if(introRun||!intro||!root.classList.contains('intro-on'))return;introRun=true;
+    let seen=false;try{seen=sessionStorage.getItem('masil-intro')==='1'}catch(e){}
+    const DOT=seen?.26:.42,STAG=seen?.05:.09,LINE=seen?.45:.9,MAX=9.5,L0=STAG*3+DOT*.55;
+    const svg=intro.querySelector('.ilogo'),dots=[...intro.querySelectorAll('.idot')],lines=[...intro.querySelectorAll('.iln')],msg=intro.querySelector('.imsg');
+    dots.forEach((c,i)=>{c.style.transitionDuration=DOT+'s';c.style.transitionDelay=i*STAG+'s'});
+    if(!location.hash)scrollTo(0,0);
+    const t0=performance.now();let last=t0,d=0,leaving=false;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>intro.classList.add('go')));
+    const finish=()=>{if(!intro.isConnected)return;root.classList.remove('intro-on');intro.remove();if(window.MASIL_INTRO_DONE)window.MASIL_INTRO_DONE()};
+    const leave=async()=>{try{sessionStorage.setItem('masil-intro','1')}catch(e){}
+      const img=$('.lg img',fhd);
+      if(img&&!(img.complete&&img.naturalWidth))try{await Promise.race([img.decode(),new Promise(r=>setTimeout(r,400))])}catch(e){}
+      const a=svg.getBoundingClientRect(),b=img&&img.getBoundingClientRect();
+      if(b&&b.width&&b.height)svg.style.transform=`translate(${(b.left+b.width/2-a.left-a.width/2).toFixed(1)}px,${(b.top+b.height/2-a.top-a.height/2).toFixed(1)}px) scale(${(b.width/a.width).toFixed(4)})`;
+      intro.classList.add('out');setTimeout(finish,820)};
+    introEnd=()=>{leaving=true;finish()};   // 화면이 좁아져 영상이 꺼지면 바로 끝
+    const frame=now=>{if(leaving)return;
+      const t=(now-t0)/1000,dt=Math.min(.1,(now-last)/1000);last=now;
+      const r=t>=MAX?1:t<L0?0:ready();
+      d=Math.max(d,Math.min(r,d+dt/LINE));
+      lines.forEach((ln,i)=>{ln.style.strokeDashoffset=(1-io(clamp(d*4-i))).toFixed(4)});
+      if(msg&&t>2.6)msg.classList.add('on');
+      if(d>=1){leaving=true;setTimeout(leave,160);return}
+      requestAnimationFrame(frame)};
+    requestAnimationFrame(frame)};
   const makeVids=()=>{if(made)return;made=true;
-  // 영상 구간 그림은 data-src로 두었다가 켜질 때(데스크톱) 한꺼번에 받음 — 휴대폰은 받지 않음
-  $$('img[data-src]',film).forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')});
+  // 영상 구간 그림은 data-src로 두었다가 켜질 때(데스크톱) 받음 — 휴대폰은 받지 않음
+  //   첫 장면 · 떠오르는 휴대폰 · 로고 그림은 바로, 그 뒤 장면 사진(key · f1~f3 판 · 장 로고)은
+  //   첫 장면 영상을 다 받은 뒤 afterHero에서(12/09 — 인트로 동안 첫 장면 영상이 대역폭을 먼저 쓰도록)
+  const imgs=$$('img[data-src]',film);
+  later=imgs.filter(im=>im.closest('.fsc[data-s=key],.fsc[data-s=f1],.fsc[data-s=f2],.fsc[data-s=f3]')||im.classList.contains('flogo'));
+  imgs.filter(im=>!later.includes(im)).forEach(setSrc);
   fetch('film/img/hero-notif.json').then(r=>r.json()).then(j=>{const f=j.fps;HT.fps=f;if(j.hold)HT.hold=j.hold/f;HT.touch=j.touch/f;HT.splash=j.splash/f;HT.app=j.app/f;HT.quads=j.quads;
     const o=VID.hero;if(o&&o.ready){o.keys=heroKeys(o.el.duration-.02);if(on)tick(true)}}).catch(()=>{});
   for(const k in FILM_VIDEO){const src=FILM_VIDEO[k];if(!src)continue;
     const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.setAttribute('aria-hidden','true');v.style.opacity=0;(k==='e'?SC.f3:SC[k]).pl.append(v);
-    const o=VID[k]={el:v,ready:false,keys:null,late:null};
-    if(k!=='hero')o.late=src;else v.src=src;
-    if(k==='hero')v.addEventListener('canplaythrough',late,{once:true});
+    const o=VID[k]={el:v,ready:false,keys:null};   // 주소(src)는 loadVids가 받은 순서대로 넣음
     v.addEventListener('loadeddata',()=>{const d=v.duration-.02,i=+k[1]-1;
       // 전환 영상: XV.start에 0초 → 손에 내려앉는 88프레임(3.67초) → 마실 친구 장면 직전에 끝
       // 마실 친구 손 영상: FV 꺾은선(동작 프레임에 글이 나오는 때를 맞춤)
       o.keys=k==='hero'?heroKeys(d):k==='x1'?[[XV.start,0],[XV.touch,88/24],[T.f[0][0]-.04,d]]:k==='f1'?FV.keys.map(([dp,fr])=>[T.f[0][0]+dp,Math.min(d,fr/24)]):k==='o1'?OV.keys.map(([dp,fr])=>[T.x[1][0]+dp,Math.min(d,fr/24)]):k==='x2'?X2V.keys.map(([dp,fr])=>[T.x[1][0]+X2V.start+dp,Math.min(d,fr/24)]):k==='f2'?F2V.keys.map(([dp,fr])=>[T.f[1][0]+dp,Math.min(d,fr/24)]):k==='o2'?O2V.keys.map(([dp,fr])=>[T.x[2][0]+dp,Math.min(d,fr/24)]):k==='x3'?X3V.keys.map(([dp,fr])=>[T.x[2][0]+X3V.start+dp,Math.min(d,fr/24)]):k==='f3'?F3V.keys.map(([dp,fr])=>[T.f[2][0]+dp,Math.min(d,fr/24)]):k==='e'?VE.keys.map(([dp,fr])=>[T.e[0]+dp,Math.min(d,fr/24)]):[[T.x[i][0]+.6,0],[T.f[i][1],d]];
       o.ready=true;if(on)tick(true)});
-    v.addEventListener('seeked',()=>{if(on&&o.ready)render(cur)})}};   // 스크롤이 멈춘 뒤에도 마지막 위치까지 따라옴
+    v.addEventListener('seeked',()=>{if(on&&o.ready)render(cur)})}   // 스크롤이 멈춘 뒤에도 마지막 위치까지 따라옴
+  loadVids()};
 
   // 글 층 SVG 불러와 요소마다 나타날 때(박자)를 정함: 위에서 아래로 제목 → 부제 → 설명 → 말풍선/목록 → 카드(왼쪽부터)
   let fgMade=false;const loadFg=()=>{if(fgMade)return;fgMade=true;
@@ -739,7 +828,9 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
   const target=()=>(scrollY-top0)/H;
   const step=()=>{const tg=target(),d=tg-cur;cur=Math.abs(d)<.0008?tg:cur+d*.2;render(cur);raf=cur===tg?0:requestAnimationFrame(step)};
   const tick=jump=>{if(!on)return;if(jump){cur=target();render(cur)}if(!raf)raf=requestAnimationFrame(step)};
-  const setOn=()=>{on=root.classList.contains('film-on');if(on){makeVids();loadFg();fit();tick(true)}};   // 휴대폰에서는 영상 · 글 층을 받지 않음
+  const setOn=()=>{on=root.classList.contains('film-on');
+    if(on){makeVids();loadFg();fit();tick(true);runIntro()}   // 휴대폰에서는 영상 · 글 층을 받지 않음
+    else if(introEnd)introEnd();else if(root.classList.contains('intro-on')){root.classList.remove('intro-on');if(window.MASIL_INTRO_DONE)window.MASIL_INTRO_DONE()}};
   addEventListener('scroll',()=>tick(),{passive:true});
   addEventListener('resize',()=>{if(on){fit();tick(true)}});
   new MutationObserver(setOn).observe(root,{attributes:true,attributeFilter:['class']});
@@ -768,6 +859,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
   const host=document.getElementById('si');if(!host)return;
   const BASE='si/',de=document.documentElement;
   let html;
+  if(window.MASIL_INTRO)await window.MASIL_INTRO;   // 데스크톱 첫 접속 인트로 동안은 스크롤 영상을 먼저 받음(그 뒤에 서비스 소개)
   try{const r=await fetch(BASE+'index.html',{cache:'no-cache'});if(!r.ok)throw new Error(r.status);html=await r.text()}
   catch(e){console.warn('서비스 소개를 불러오지 못함',e);host.remove();return}
   const doc=new DOMParser().parseFromString(html,'text/html');
